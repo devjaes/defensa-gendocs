@@ -138,6 +138,13 @@ body.present .slide.active .a5{animation-delay:1.8s}
 
 /* ---------- ampliación de capturas y clips ---------- */
 .zoom{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);align-items:center;justify-content:center;cursor:zoom-out}
+/* Puntero propio: al presentar, un punto rojo reemplaza al cursor, lo sigue y se apaga solo. */
+body.present,body.present *{cursor:none!important}
+.ptr{display:none;position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:calc(22px*var(--s,1));height:calc(22px*var(--s,1));margin:calc(-11px*var(--s,1)) 0 0 calc(-11px*var(--s,1));border-radius:50%;background:#FF2B2B;box-shadow:0 0 0 calc(3px*var(--s,1)) rgba(255,255,255,.92),0 0 calc(22px*var(--s,1)) calc(8px*var(--s,1)) rgba(255,43,43,.5);opacity:0;transition:opacity .35s}
+body.present .ptr{display:block}
+body.present .ptr.on{opacity:1;transition:none}
+.ptr.zi{background:transparent;box-shadow:0 0 0 calc(4px*var(--s,1)) #FF2B2B,0 0 0 calc(7px*var(--s,1)) rgba(255,255,255,.92)}
+@media print{.ptr{display:none!important}}
 .zoom.on{display:flex}
 .zoom img,.zoom video{width:auto;height:auto;max-width:94vw;max-height:92vh;min-height:72vh;object-fit:contain;border-radius:8px}
 @media print{.zoom{display:none !important}}
@@ -269,6 +276,7 @@ body.present .slide.active .a5{animation-delay:1.8s}
 <body>
 <div class="hint"><button type="button" id="btn-present">Presentar</button><b>P</b> presentar · <b>← →</b> o un toque para avanzar (toque a la izquierda para retroceder) · <b>Esc</b> o <b>×</b> para salir · clic en una captura para ampliarla<a id="otro-tema" href="deck-azul.html">Ver en paleta azul</a></div>
 <div class="zoom" id="zoom" aria-hidden="true"></div>
+<div class="ptr" id="ptr" aria-hidden="true"></div>
 <button type="button" class="exit" id="btn-exit" aria-label="Salir de la presentación">×</button>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
@@ -2069,6 +2077,21 @@ body.present .slide.active .a5{animation-delay:1.8s}
       const r=s.getBoundingClientRect();
       show(e.clientX < r.left + r.width*0.3 ? cur-1 : cur+1);
     });
+  });
+  // Puntero: al presentar, un punto rojo sigue al cursor y se apaga a los 3 s de quietud.
+  // Lo mueve cualquier control que mueva el cursor del equipo (panel táctil remoto, ratón inalámbrico).
+  const ptr=document.getElementById('ptr'); let tPtr=0;
+  addEventListener('pointermove',e=>{
+    if(!presenta()||e.pointerType==='touch') return;
+    ptr.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+    ptr.classList.toggle('zi',!!(e.target.closest&&e.target.closest('.shot img, .shot video, .hshot img')));
+    ptr.classList.add('on'); clearTimeout(tPtr); tPtr=setTimeout(()=>ptr.classList.remove('on'),3000);
+  });
+  // Clic derecho (toque con dos dedos en un panel táctil): diapositiva anterior.
+  addEventListener('contextmenu',e=>{
+    if(!presenta()) return;
+    e.preventDefault();
+    if(zoom.classList.contains('on')) cerrarZoom(); else show(cur-1);
   });
   document.getElementById('btn-present').addEventListener('click',()=>present(true));
   document.getElementById('btn-exit').addEventListener('click',e=>{e.stopPropagation();present(false)});
