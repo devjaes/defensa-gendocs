@@ -136,6 +136,29 @@ body.present .slide.active .a5{animation-delay:1.8s}
 @media (prefers-reduced-motion:reduce){body.present .slide.active .an{animation:none}}
 @media print{.an{animation:none !important}}
 
+/* ---------- parte B: funcionalidades, cascada de la carrera, pasos y numeración ---------- */
+.fn{display:flex;gap:16px;align-items:center;padding:10px 12px;flex:1;min-height:0}
+.fn .fl{width:240px;flex:none}
+.fn .fs{flex:1;align-self:stretch;min-height:0}
+.fn .fs img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.cas{display:flex;gap:14px;align-items:center;font-size:24px;line-height:1.15;background:var(--tile);border-radius:8px;padding:4px 12px}
+.tg{display:inline-block;width:170px;flex:none;text-align:center;border-radius:999px;font-size:24px;font-weight:600;line-height:1.3}
+.tg.db{background:var(--g);color:#fff}
+.tg.dr{background:#fff;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}
+.tg.am{background:var(--g-soft);color:var(--g)}
+.step-n{display:flex;gap:14px;align-items:center}
+.nstrip{display:flex;gap:8px;align-items:center}
+.nt9{width:54px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;background:#22C55E}
+.nt9.q{background:#5DB8F2}
+@keyframes encola{from{background:#22C55E}to{background:#5DB8F2}}
+@keyframes reusa{from{background:#5DB8F2}to{background:#22C55E}}
+body.present .slide.active .nt9.q{animation:encola .5s 1.2s both}
+body.present .slide.active .nt9.r{animation:encola .5s 1.2s both,reusa .5s 3.4s forwards}
+body.present .slide.active .a6{animation-delay:2.25s}
+body.present .slide.active .a7{animation-delay:2.7s}
+body.present .slide.active .a8{animation-delay:3.15s}
+body.present .slide.active .a9{animation-delay:3.6s}
+@media (prefers-reduced-motion:reduce){body.present .slide.active .nt9{animation:none}}
 /* ---------- ampliación de capturas y clips ---------- */
 .zoom{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);align-items:center;justify-content:center;cursor:zoom-out}
 /* Puntero propio: al presentar, un punto rojo reemplaza al cursor, lo sigue y se apaga solo. */
@@ -256,6 +279,9 @@ body.present .ptr.on{opacity:1;transition:none}
 .rf div{font-size:24px;line-height:1.18;padding:3px 0 3px 82px;text-indent:-82px}
 .rf div b{color:var(--g);display:inline-block;width:82px;text-indent:0}
 .rf .grp{font-weight:700;color:#fff;background:var(--g);padding:4px 12px;border-radius:4px;margin:0 0 6px;text-indent:0}
+.mx.lg td{padding:9px 14px;font-size:26px}
+.rf.sp div{padding-top:8px;padding-bottom:8px}
+.rf.sp .grp{padding:6px 14px;margin-bottom:10px}
 /* tabla compacta de comparaciones: filas de una linea, grupo por sub-caracteristica */
 .tb.cp td{padding:3px 10px;white-space:nowrap}
 .tb.cp th{padding:5px 10px}
@@ -356,54 +382,28 @@ body.present .ptr.on{opacity:1;transition:none}
   </div>
 </section>
 
-<!-- ============================================================ 2 CONTEXTO -->
+<!-- ============================================================ VERSIONES ANTERIORES -->
 <section class="slide std" data-sec="intro">
   <div class="main">
-    <div class="kicker">Introducción · Contexto</div>
-    <h2 class="t">2,100 documentos al año y dos versiones previas de GENDocs</h2>
+    <h2 class="t">Versiones anteriores de GENDocs</h2>
     <div class="rule"></div>
-    <div class="body row" style="gap:26px;align-items:stretch">
-      <div class="col" style="width:340px;gap:14px">
-        <div class="card red">
-          <div class="lbl">Documentos oficiales al año</div>
-          <div class="big" style="font-size:84px;margin-top:2px">2,100</div>
-          <div class="sm" style="margin-top:6px">actas, resoluciones, acuerdos y actas de grado</div>
-        </div>
-        <div class="card f1">
-          <div class="lbl" style="margin-bottom:10px">Cada documento exige</div>
-          <div class="sm icl" style="margin-bottom:10px"><svg class="ic g"><use href="#i-hash"/></svg>numeración secuencial</div>
-          <div class="sm icl" style="margin-bottom:10px"><svg class="ic g"><use href="#i-cloud"/></svg>archivo en la nube</div>
-          <div class="sm icl"><svg class="ic g"><use href="#i-lock"/></svg>acceso diferenciado</div>
+    <div class="body row" style="gap:28px;align-items:stretch">
+      <div class="card out f1 an" style="padding:22px 28px;border-top:5px solid var(--v2);display:flex;flex-direction:column">
+        <div class="mid v2c" style="font-size:46px">V1 · 2021</div>
+        <div class="lbl" style="margin-top:24px">Aportó</div>
+        <div class="txt" style="margin-top:6px;font-size:28px">Automatizó los procedimientos manuales</div>
+        <div class="card soft f1" style="margin-top:24px;padding:16px 20px">
+          <div class="lbl g">Le faltó</div>
+          <div class="txt" style="margin-top:6px;font-size:28px"><b>Organización de archivos, numeración y acceso granular</b></div>
         </div>
       </div>
-      <div class="f1 row" style="gap:18px;align-items:stretch">
-        <div class="f1 tlc">
-          <div class="yr v2c">2021 · V1</div>
-          <div class="tick"><i style="background:var(--v2)"></i></div>
-          <div class="card out f1">
-            <div style="display:flex;gap:10px;margin-bottom:8px"><svg class="bi" style="fill:#FF2D20"><use href="#b-laravel"/></svg><svg class="bi" style="fill:#4FC08D"><use href="#b-vuedotjs"/></svg></div><div class="sm"><b>Laravel y VueJS</b></div>
-            <div class="sm" style="margin-top:8px">Automatizó los procedimientos manuales</div>
-            <div class="lbl" style="margin-top:18px">Pendiente</div>
-            <div class="nt" style="margin-top:2px">archivos, numeración y acceso granular</div>
-          </div>
-        </div>
-        <div class="f1 tlc">
-          <div class="yr v2c">2022 · V2</div>
-          <div class="tick"><i style="background:var(--v2)"></i></div>
-          <div class="card out f1">
-            <div style="display:flex;gap:10px;margin-bottom:8px"><svg class="bi" style="fill:#FF2D20"><use href="#b-laravel"/></svg><svg class="bi" style="fill:#61DAFB"><use href="#b-react"/></svg></div><div class="sm"><b>Laravel y ReactJS</b></div>
-            <div class="sm" style="margin-top:8px">Sumó Titulación y el Consejo Académico</div>
-            <div class="lbl" style="margin-top:18px">Pendiente</div>
-            <div class="nt" style="margin-top:2px">módulos fijos en el código; el reinicio anual borraba registros</div>
-          </div>
-        </div>
-        <div class="tlc" style="width:214px">
-          <div class="yr g">2026</div>
-          <div class="tick last"><i style="background:var(--g)"></i></div>
-          <div class="card red f1">
-            <div class="sm"><b>Esta investigación</b></div>
-            <div class="sm" style="margin-top:8px">Versión modular, medida frente a V2</div>
-          </div>
+      <div class="card out f1 an a2" style="padding:22px 28px;border-top:5px solid var(--v2);display:flex;flex-direction:column">
+        <div class="mid v2c" style="font-size:46px">V2 · 2022</div>
+        <div class="lbl" style="margin-top:24px">Aportó</div>
+        <div class="txt" style="margin-top:6px;font-size:28px">Sumó Titulación y el Consejo Académico</div>
+        <div class="card soft f1" style="margin-top:24px;padding:16px 20px">
+          <div class="lbl g">Le faltó</div>
+          <div class="txt" style="margin-top:6px;font-size:28px"><b>Módulos fijos en el código y un reinicio anual que borraba registros</b></div>
         </div>
       </div>
     </div>
@@ -411,88 +411,39 @@ body.present .ptr.on{opacity:1;transition:none}
   <div class="src">Fuente: [13] tesis de GENDocs V1; [14] tesis de GENDocs V2.</div>
 </section>
 
-<!-- ============================================================ 3 PROBLEMA -->
+<!-- ============================================================ PROBLEMA -->
 <section class="slide std" data-sec="intro">
   <div class="main">
-    <div class="kicker">Introducción · El problema</div>
-    <h2 class="t">Un grado de modularidad bajo y sin evaluar encarecía cada cambio</h2>
+    <h2 class="t">Problema</h2>
     <div class="rule"></div>
     <div class="body col" style="gap:0;justify-content:center">
-      <div class="row" style="gap:14px;align-items:stretch">
-        <div class="lbl" style="width:104px;flex:none;align-self:center">Efectos</div>
-        <div class="pb ef">Mantenimiento: del 50 al 90 % de los recursos</div>
-        <div class="pb ef">Seis meses sin acceso a los documentos (2024)</div>
-        <div class="pb ef">El reinicio anual borra registros históricos</div>
-        <div class="pb ef">Cada proceso nuevo exige reescribir código</div>
+      <div class="row an" style="gap:16px;align-items:stretch">
+        <div class="lbl" style="width:116px;flex:none;align-self:center">Efectos</div>
+        <div class="pb ef" style="min-height:96px;font-size:27px">Seis meses sin acceso a los documentos (2024)</div>
+        <div class="pb ef" style="min-height:96px;font-size:27px">El reinicio anual borra registros históricos</div>
+        <div class="pb ef" style="min-height:96px;font-size:27px">Cada proceso nuevo exige reescribir código</div>
       </div>
-      <div class="ups"><div>↑</div><div>↑</div><div>↑</div><div>↑</div></div>
-      <div class="row" style="gap:14px;align-items:stretch">
-        <div class="lbl" style="width:104px;flex:none;align-self:center">Problema</div>
-        <div class="card red f1" style="padding:10px 18px;text-align:center;font-size:24px;line-height:1.2;font-weight:700">Bajo grado de modularidad del sistema, con impacto medible en la mantenibilidad</div>
+      <div class="ups" style="padding-left:132px;gap:16px;height:44px"><div style="line-height:44px">↑</div><div style="line-height:44px">↑</div><div style="line-height:44px">↑</div></div>
+      <div class="row" style="gap:16px;align-items:stretch">
+        <div class="lbl" style="width:116px;flex:none;align-self:center">Problema</div>
+        <div class="card red f1" style="padding:18px 22px;text-align:center;font-size:30px;line-height:1.2;font-weight:700">Bajo grado de modularidad del sistema, con impacto medible en la mantenibilidad</div>
       </div>
-      <div class="ups"><div>↑</div><div>↑</div><div>↑</div><div>↑</div></div>
-      <div class="row" style="gap:14px;align-items:stretch">
-        <div class="lbl" style="width:104px;flex:none;align-self:center">Causas</div>
-        <div class="pb ca">Módulos y procesos fijos en el código</div>
-        <div class="pb ca">Sin control de acceso granular</div>
-        <div class="pb ca">Dependencia técnica de quien lo desarrolló</div>
-        <div class="pb ca">Sin evaluación frente a ISO/IEC 25010</div>
-      </div>
-      <div class="card soft" style="margin-top:22px;padding:12px 20px;display:flex;gap:20px;align-items:center">
-        <div class="lbl" style="color:var(--g);width:160px;flex:none">Pregunta de investigación</div>
-        <div class="sm">¿De qué manera incide el <b>grado de modularidad</b> del sistema sobre su <b>mantenibilidad</b>, según la norma ISO/IEC 25010?</div>
+      <div class="ups" style="padding-left:132px;gap:16px;height:44px"><div style="line-height:44px">↑</div><div style="line-height:44px">↑</div><div style="line-height:44px">↑</div></div>
+      <div class="row an a2" style="gap:16px;align-items:stretch">
+        <div class="lbl" style="width:116px;flex:none;align-self:center">Causas</div>
+        <div class="pb ca" style="min-height:96px;font-size:27px">Módulos y procesos fijos en el código</div>
+        <div class="pb ca" style="min-height:96px;font-size:27px">Dependencia técnica de quien lo desarrolló</div>
+        <div class="pb ca" style="min-height:96px;font-size:27px">Sin evaluación frente a ISO/IEC 25010</div>
       </div>
     </div>
   </div>
-  <div class="src">Fuente: árbol de problemas, Anexo A; [2] Hunt, 2008; [3] Hejazi, 2013; [4] Christa, 2016.</div>
-</section>
-
-<!-- ============================================================ 4 ANTECEDENTES -->
-<section class="slide std" data-sec="intro">
-  <div class="main">
-    <div class="kicker">Introducción · Antecedentes investigativos</div>
-    <h2 class="t">La literatura liga modularidad y mantenibilidad, pero casi no en gestión documental académica</h2>
-    <div class="rule"></div>
-    <div class="body row" style="gap:36px">
-      <div style="width:500px">
-        <div class="lbl" style="margin-bottom:8px">Mapeo sistemático en ocho bases</div>
-        <svg viewBox="0 0 500 330" width="500" height="330">
-          <g font-size="24">
-            <polygon points="0,0 500,0 472,74 28,74" fill="#DFE6EE"/>
-            <text x="250" y="47" text-anchor="middle"><tspan font-weight="700" font-size="32">9,997</tspan> registros brutos</text>
-            <polygon points="32,84 468,84 440,158 60,158" fill="#C5D2DF"/>
-            <text x="250" y="131" text-anchor="middle"><tspan font-weight="700" font-size="32">8,139</tspan> sin duplicados</text>
-            <polygon points="64,168 436,168 408,242 92,242" fill="#6C93B8"/>
-            <text x="250" y="215" text-anchor="middle" fill="#fff"><tspan font-weight="700" font-size="32">408</tspan> elegibles</text>
-            <polygon points="96,252 404,252 376,330 124,330" fill="#00345E"/>
-            <text x="250" y="301" text-anchor="middle" fill="#fff"><tspan font-weight="700" font-size="32">32</tspan> estudios</text>
-          </g>
-        </svg>
-      </div>
-      <div class="f1 col" style="gap:16px;justify-content:center">
-        <div class="card">
-          <div class="lbl">De monolito a modular, caso de estudio [5]</div>
-          <div class="row" style="margin-top:10px;gap:14px">
-            <div style="width:150px"><div class="mid" style="font-size:30px;white-space:nowrap">−75 %</div><div class="nt">acoplamiento (CBO)</div></div>
-            <div class="f1"><div class="mid" style="font-size:30px;white-space:nowrap">−72 a −76 %</div><div class="nt">complejidad ciclomática</div></div>
-            <div class="f1"><div class="mid" style="font-size:30px;white-space:nowrap">−88 a −94 %</div><div class="nt">deuda técnica</div></div>
-          </div>
-        </div>
-        <div class="card red" style="display:flex;gap:20px;align-items:center">
-          <div class="big" style="font-size:72px;white-space:nowrap">2<span style="font-size:36px"> de 32</span></div>
-          <div class="sm">estudios tratan la gestión documental académica: las tesis de GENDocs V1 y V2</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="src">Fuente: [5] Milić y Makajić-Nikolić, 2022; [13], [14] tesis de GENDocs. Los 32 estudios son 30 artículos y 2 tesis; protocolo de [19] Kitchenham, 2015, y [20], [21] Petersen, 2008 y 2015.</div>
+  <div class="src">Fuente: árbol de problemas, Anexo A.</div>
 </section>
 
 <!-- ============================================================ 5 OBJETIVO GENERAL -->
 <section class="slide std" data-sec="obj">
   <div class="main">
-    <div class="kicker">Objetivos · Objetivo general</div>
-    <h2 class="t">Desarrollar el sistema y evaluar la incidencia de su modularidad</h2>
+    <h2 class="t">Objetivo general</h2>
     <div class="rule"></div>
     <div class="body col" style="gap:20px">
       <div class="card red" style="padding:20px 28px">
@@ -521,8 +472,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 6 OBJETIVOS ESPECÍFICOS -->
 <section class="slide std" data-sec="obj">
   <div class="main">
-    <div class="kicker">Objetivos · Objetivos específicos</div>
-    <h2 class="t">Tres objetivos específicos: analizar, implementar y evaluar</h2>
+    <h2 class="t">Objetivos específicos</h2>
     <div class="rule"></div>
     <div class="body col" style="gap:14px;justify-content:center">
       <div class="card out" style="display:flex;gap:22px;align-items:center;border-left:6px solid var(--g);padding:14px 22px">
@@ -541,162 +491,115 @@ body.present .ptr.on{opacity:1;transition:none}
   </div>
 </section>
 
-<!-- ============================================================ 7 DISEÑO METODOLÓGICO -->
+<!-- ============================================================ POBLACIÓN -->
 <section class="slide std" data-sec="met">
   <div class="main">
-    <div class="kicker">Metodología de investigación</div>
-    <h2 class="t">Medir el antecedente, construir la versión modular y medirla con las mismas herramientas</h2>
+    <h2 class="t">Población</h2>
     <div class="rule"></div>
-    <div class="body col" style="gap:14px">
-      <div class="row" style="gap:8px;align-items:stretch">
-        <div class="card f1 icl" style="padding:10px 16px"><svg class="ic lg v2c"><use href="#i-search"/></svg><div><div class="sm"><b>Medir GENDocs V2</b></div><div class="nt">objetivo 1</div></div></div>
-        <div class="arrow">→</div>
-        <div class="card red f1 icl" style="padding:10px 16px"><svg class="ic lg"><use href="#i-code"/></svg><div><div class="sm"><b>Construir GENDocs V3</b></div><div class="nt">objetivo 2</div></div></div>
-        <div class="arrow">→</div>
-        <div class="card f1 icl" style="padding:10px 16px"><svg class="ic lg g"><use href="#i-chart"/></svg><div><div class="sm"><b>Medir GENDocs V3</b></div><div class="nt">objetivo 3</div></div></div>
+    <div class="body row" style="gap:28px;align-items:stretch">
+      <div class="card out topline f1 an" style="padding:22px 28px">
+        <div class="icl"><svg class="ic lg g"><use href="#i-users"/></svg><span class="lbl" style="font-size:28px">A · Personal</span></div>
+        <div style="margin-top:12px"><span class="big" style="font-size:72px">10</span> <span class="txt mut">personas, censo</span></div>
+        <div class="row" style="margin-top:26px;gap:16px;align-items:center"><span class="mid" style="width:56px;text-align:right">1</span><div><div class="txt"><b>secretaria de facultad</b></div><div class="sm mut">entrevista</div></div></div>
+        <div class="row" style="margin-top:18px;gap:16px;align-items:center"><span class="mid" style="width:56px;text-align:right">9</span><div><div class="txt"><b>secretarias de carrera</b></div><div class="sm mut">cuestionario</div></div></div>
       </div>
-      <div class="row f1" style="gap:14px">
-        <div class="card soft" style="width:330px;padding:14px 18px">
-          <div class="lbl">Modalidad</div>
-          <div class="sm" style="margin-top:8px">Enfoque <b>cuantitativo</b></div>
-          <div class="sm" style="margin-top:6px">Nivel <b>descriptivo-correlacional</b></div>
-          <div class="sm" style="margin-top:6px">Diseño <b>cuasi-experimental</b> antes-después, de caso único</div>
-        </div>
-        <div class="card out f1" style="padding:14px 18px">
-          <div class="icl"><svg class="ic g"><use href="#i-users"/></svg><span class="lbl">Población A · personal</span></div>
-          <div style="margin-top:4px"><span class="big" style="font-size:48px">10</span> <span class="nt">personas, censo</span></div>
-          <div class="sm" style="margin-top:6px"><b>1</b> secretaria de facultad</div>
-          <div class="nt">entrevista</div>
-          <div class="sm" style="margin-top:6px"><b>9</b> secretarias de carrera</div>
-          <div class="nt">cuestionario</div>
-        </div>
-        <div class="card out f1" style="padding:14px 18px">
-          <div class="icl"><svg class="ic g"><use href="#i-code"/></svg><span class="lbl">Población B · código fuente</span></div>
-          <div style="margin-top:4px"><span class="big" style="font-size:48px">2</span> <span class="nt">versiones, censo</span></div>
-          <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:24px;line-height:1.2">
-            <tr><td></td><td style="text-align:right;width:74px;font-weight:700;color:var(--v2)">V2</td><td style="text-align:right;width:74px;font-weight:700;color:var(--g)">V3</td></tr>
-            <tr><td style="padding-top:6px">Clases, backend</td><td style="text-align:right;padding-top:6px"><b>253</b></td><td style="text-align:right;padding-top:6px"><b>435</b></td></tr>
-            <tr><td style="padding-top:6px">Módulos, frontend</td><td style="text-align:right;padding-top:6px"><b>276</b></td><td style="text-align:right;padding-top:6px"><b>534</b></td></tr>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="src">Fuente: [53] Hernández Sampieri, 2014, para el diseño cuasi-experimental.</div>
-</section>
-
-<!-- ============================================================ 8 INSTRUMENTOS -->
-<section class="slide std" data-sec="met">
-  <div class="main">
-    <div class="kicker">Metodología · Instrumentos</div>
-    <h2 class="t">Dos instrumentos validados por jueces y con confiabilidad sobre 0.75</h2>
-    <div class="rule"></div>
-    <div class="body row" style="gap:16px">
-      <div class="col" style="width:300px;gap:12px">
-        <div class="card out" style="padding:12px 16px">
-          <div class="icl"><svg class="ic g"><use href="#i-chat"/></svg><b class="sm">Entrevista</b></div>
-          <div class="sm" style="margin-top:4px">12 preguntas</div>
-          <div class="nt">secretaria de facultad</div>
-        </div>
-        <div class="card out" style="padding:12px 16px">
-          <div class="icl"><svg class="ic g"><use href="#i-clip"/></svg><b class="sm">Cuestionario</b></div>
-          <div class="sm" style="margin-top:4px">15 ítems</div>
-          <div class="nt">9 secretarias de carrera</div>
-        </div>
-        <div class="card soft f1" style="padding:12px 16px">
-          <div class="sm"><b>Tres bloques:</b> experiencia, necesidades y aceptación</div>
-        </div>
-      </div>
-      <div class="card f1" style="padding:14px 18px">
-        <div class="lbl">Juicio de tres expertos, de 1 a 5</div>
-        <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:24px;line-height:1.2">
-          <tr class="mut"><td></td><td style="text-align:right">Entrevista</td><td style="text-align:right;padding-left:14px">Cuestionario</td></tr>
-          <tr><td style="padding:7px 0">Claridad</td><td style="text-align:right"><b>4.22</b></td><td style="text-align:right"><b>4.31</b></td></tr>
-          <tr><td style="padding:7px 0">Coherencia</td><td style="text-align:right"><b>4.28</b></td><td style="text-align:right"><b>4.31</b></td></tr>
-          <tr><td style="padding:7px 0">Relevancia</td><td style="text-align:right"><b>4.22</b></td><td style="text-align:right"><b>4.29</b></td></tr>
+      <div class="card out topline f1 an a2" style="padding:22px 28px">
+        <div class="icl"><svg class="ic lg g"><use href="#i-code"/></svg><span class="lbl" style="font-size:28px">B · Código fuente</span></div>
+        <div style="margin-top:12px"><span class="big" style="font-size:72px">2</span> <span class="txt mut">versiones, censo</span></div>
+        <table style="width:100%;border-collapse:collapse;margin-top:22px;font-size:28px;line-height:1.25">
+          <tr><td></td><td style="text-align:right;width:96px;font-weight:700;color:var(--v2)">V2</td><td style="text-align:right;width:96px;font-weight:700;color:var(--g)">V3</td></tr>
+          <tr><td style="padding-top:12px">Clases, backend</td><td style="text-align:right;padding-top:12px"><b>253</b></td><td style="text-align:right;padding-top:12px"><b>435</b></td></tr>
+          <tr><td style="padding-top:12px">Módulos, frontend</td><td style="text-align:right;padding-top:12px"><b>276</b></td><td style="text-align:right;padding-top:12px"><b>534</b></td></tr>
         </table>
-        <div class="sm" style="margin-top:16px">Los <b>27 reactivos</b> quedaron en banda alta o muy alta.</div>
-      </div>
-      <div class="card f1" style="padding:14px 18px">
-        <div class="lbl">Confiabilidad del cuestionario</div>
-        <svg viewBox="0 0 360 280" width="360" height="280" style="margin-top:6px">
-          <g font-size="24">
-            <text x="0" y="35">α global</text>     <rect x="124" y="14" width="174" height="28" fill="#00345E"/><text x="304" y="36" font-weight="700">0.83</text>
-            <text x="0" y="81">α bloque 1</text>   <rect x="124" y="60" width="160" height="28" fill="#6C93B8"/><text x="290" y="82">0.76</text>
-            <text x="0" y="127">α bloque 2</text>  <rect x="124" y="106" width="168" height="28" fill="#6C93B8"/><text x="298" y="128">0.80</text>
-            <text x="0" y="173">α bloque 3</text>  <rect x="124" y="152" width="164" height="28" fill="#6C93B8"/><text x="294" y="174">0.78</text>
-            <text x="0" y="219">KR-20</text>       <rect x="124" y="198" width="164" height="28" fill="#00345E"/><text x="294" y="220" font-weight="700">0.78</text>
-            <line x1="124" y1="240" x2="346" y2="240" stroke="#bbb"/>
-            <line x1="281.5" y1="6" x2="281.5" y2="240" stroke="#1E1E1E" stroke-width="2" stroke-dasharray="5 4"/>
-            <text x="281.5" y="268" fill="#5E5E5E" text-anchor="middle">umbral 0.75</text>
-          </g>
-          <g class="ax" font-size="20" fill="#5E5E5E"><text x="124" y="264" text-anchor="middle">0</text></g>
-        </svg>
       </div>
     </div>
   </div>
-  <div class="src">Fuente: [56] Lawshe, 1975; [57] Cronbach, 1951; [58] Kuder y Richardson, 1937. Jueces: docentes de la FISEI con cuarto nivel.</div>
 </section>
 
-<!-- ============================================================ 9 RESULTADOS DE LOS INSTRUMENTOS -->
+<!-- ============================================================ RESULTADOS DE LOS INSTRUMENTOS -->
 <section class="slide std" data-sec="met">
   <div class="main">
-    <div class="kicker">Metodología · Resultados de los instrumentos</div>
-    <h2 class="t">El personal pidió autonomía, archivos ordenados en la nube y acceso por carrera</h2>
+    <h2 class="t">Resultados de la entrevista y el cuestionario</h2>
     <div class="rule"></div>
-    <div class="body row" style="gap:20px">
-      <div style="width:752px">
-        <svg viewBox="0 0 752 352" width="752" height="352">
-          <g stroke="#D9E1EA" stroke-width="1.5"><line x1="412" y1="0" x2="412" y2="326"/><line x1="472" y1="0" x2="472" y2="326"/><line x1="532" y1="0" x2="532" y2="326"/><line x1="592" y1="0" x2="592" y2="326"/><line x1="652" y1="0" x2="652" y2="326"/></g>
-          <g font-size="24">
-            <text x="400" y="23" text-anchor="end">Respaldo ante fallas</text><rect x="412" y="4" width="233" height="24" fill="#8C8C8C"/><text x="664" y="24">4.89</text>
-            <text x="400" y="59" text-anchor="end" font-weight="700" fill="#00345E">Autonomía sin el área técnica</text><rect x="412" y="40" width="227" height="24" fill="#00345E"/><text x="664" y="60" font-weight="700" fill="#00345E">4.78</text>
-            <text x="400" y="95" text-anchor="end">Formato y sello institucional</text><rect x="412" y="76" width="227" height="24" fill="#8C8C8C"/><text x="664" y="96">4.78</text>
-            <text x="400" y="131" text-anchor="end">Respuesta en pocos segundos</text><rect x="412" y="112" width="220" height="24" fill="#8C8C8C"/><text x="664" y="132">4.67</text>
-            <text x="400" y="167" text-anchor="end" font-weight="700" fill="#00345E">Organización automática en la nube</text><rect x="412" y="148" width="214" height="24" fill="#00345E"/><text x="664" y="168" font-weight="700" fill="#00345E">4.56</text>
-            <text x="400" y="203" text-anchor="end" font-weight="700" fill="#00345E">Acceso solo a la propia carrera</text><rect x="412" y="184" width="206" height="24" fill="#00345E"/><text x="664" y="204" font-weight="700" fill="#00345E">4.44</text>
-            <text x="400" y="239" text-anchor="end">Uso de herramientas externas</text><rect x="412" y="220" width="193" height="24" fill="#8C8C8C"/><text x="664" y="240">4.22</text>
-            <text x="400" y="275" text-anchor="end">Dificultad en tareas cotidianas</text><rect x="412" y="256" width="187" height="24" fill="#8C8C8C"/><text x="664" y="276">4.11</text>
-            <text x="400" y="311" text-anchor="end">Tiempo para localizar documentos</text><rect x="412" y="292" width="173" height="24" fill="#8C8C8C"/><text x="664" y="312">3.89</text>
-          </g>
-          <g class="ax" font-size="20" fill="#5E5E5E" text-anchor="middle"><text x="412" y="348">1</text><text x="472" y="348">2</text><text x="532" y="348">3</text><text x="592" y="348">4</text><text x="652" y="348">5</text></g>
-        </svg>
-        <div class="legend" style="margin-top:2px"><span><i class="sw" style="background:#00345E"></i>origen de las tres capacidades del objetivo 2</span><span>media de 1 a 5, n = 9</span></div>
+    <div class="body col" style="gap:18px">
+      <div class="row" style="gap:18px;align-items:stretch">
+        <div class="card red f1 an" style="padding:16px 22px">
+          <div class="icl" style="gap:16px"><svg class="ic lg"><use href="#i-layers"/></svg><span class="big">4.78</span></div>
+          <div class="txt" style="margin-top:10px;font-size:28px"><b>Autonomía sin el área técnica</b></div>
+          <div class="sm" style="margin-top:10px;opacity:.9">→ configuración dinámica de módulos</div>
+        </div>
+        <div class="card red f1 an a2" style="padding:16px 22px">
+          <div class="icl" style="gap:16px"><svg class="ic lg"><use href="#i-cloud"/></svg><span class="big">4.56</span></div>
+          <div class="txt" style="margin-top:10px;font-size:28px"><b>Organización automática en la nube</b></div>
+          <div class="sm" style="margin-top:10px;opacity:.9">→ organización de archivos en la nube</div>
+        </div>
+        <div class="card red f1 an a3" style="padding:16px 22px">
+          <div class="icl" style="gap:16px"><svg class="ic lg"><use href="#i-lock"/></svg><span class="big">4.44</span></div>
+          <div class="txt" style="margin-top:10px;font-size:28px"><b>Acceso solo a la propia carrera</b></div>
+          <div class="sm" style="margin-top:10px;opacity:.9">→ control de acceso granular</div>
+        </div>
       </div>
-      <div class="col f1" style="gap:10px">
-        <div class="card red" style="padding:10px 16px"><div class="big" style="font-size:44px">88.9 %</div><div class="sm" style="margin-top:2px">perdió o no tuvo acceso a documentos</div></div>
-        <div class="card" style="padding:10px 16px"><div class="big" style="font-size:44px">88.9 %</div><div class="sm" style="margin-top:2px">pide carga masiva desde Excel</div></div>
-        <div class="card" style="padding:10px 16px"><div class="big" style="font-size:44px">77.8 %</div><div class="sm" style="margin-top:2px">duplicó plantillas a mano entre carreras</div></div>
+      <div class="row an a4" style="gap:18px;align-items:stretch">
+        <div class="card f1" style="padding:12px 20px"><div class="mid">88.9 %</div><div class="sm" style="margin-top:4px">perdió o no tuvo acceso a documentos</div></div>
+        <div class="card f1" style="padding:12px 20px"><div class="mid">88.9 %</div><div class="sm" style="margin-top:4px">pide carga masiva desde Excel</div></div>
+        <div class="card f1" style="padding:12px 20px"><div class="mid">77.8 %</div><div class="sm" style="margin-top:4px">duplicó plantillas a mano entre carreras</div></div>
       </div>
+      <div class="nt">Media de 1 a 5 y porcentajes de las nueve secretarias de carrera.</div>
     </div>
   </div>
-  <div class="src">Fuente: cuestionario estructurado a las nueve secretarias de carrera, ítems I1.1 a I3.3 y dicotómicos I1.4, I2.4 e I1.5.</div>
+  <div class="src">Fuente: cuestionario a las nueve secretarias de carrera, ítems I2.1 a I2.3 e I1.4, I2.4 e I1.5; entrevista a la secretaria de facultad, E2.1, E2.3 y E2.4.</div>
 </section>
 
-<!-- ============================================================ 10 MÉTRICAS -->
+<!-- ============================================================ MÉTRICAS -->
 <section class="slide std" data-sec="met">
   <div class="main">
-    <div class="kicker">Metodología · Análisis estático</div>
-    <h2 class="t">Ocho métricas miden las cinco <span style="white-space:nowrap">sub-características</span> de la mantenibilidad</h2>
+    <h2 class="t">Métricas de mantenibilidad</h2>
     <div class="rule"></div>
-    <div class="body col" style="gap:12px">
-      <table class="mx">
-        <colgroup><col style="width:310px"><col><col style="width:250px"></colgroup>
-        <thead><tr><th>Métrica</th><th>Sub-características que mide</th><th style="white-space:nowrap">Rango de referencia</th></tr></thead>
+    <div class="body col" style="gap:12px;justify-content:center">
+      <table class="mx lg">
+        <colgroup><col style="width:440px"><col></colgroup>
+        <thead><tr><th>Métrica</th><th>Sub-características que mide</th></tr></thead>
         <tbody>
-          <tr><td>CBO, acoplamiento</td><td><span class="pill p-mod">Modularidad</span><span class="pill p-reu">Reusabilidad</span></td><td>menos de 5</td></tr>
-          <tr><td>LCOM, falta de cohesión</td><td><span class="pill p-mod">Modularidad</span></td><td>menos de 0.5</td></tr>
-          <tr><td>WMC, métodos ponderados</td><td><span class="pill p-ana">Analizabilidad</span><span class="pill p-mof">Modificabilidad</span></td><td>menos de 20</td></tr>
-          <tr><td>Complejidad ciclomática</td><td><span class="pill p-ana">Analizabilidad</span><span class="pill p-tes">Testeabilidad</span></td><td>1 a 10, baja</td></tr>
-          <tr><td>Complejidad cognitiva</td><td><span class="pill p-ana">Analizabilidad</span></td><td>contextual</td></tr>
-          <tr><td>Líneas duplicadas</td><td><span class="pill p-reu">Reusabilidad</span><span class="pill p-mof">Modificabilidad</span></td><td>menos de 5 %</td></tr>
-          <tr><td>Índice de mantenibilidad</td><td><span class="pill p-glo">Mantenibilidad global</span></td><td>65 o más</td></tr>
-          <tr><td>Deuda técnica</td><td><span class="pill p-glo">Mantenibilidad global</span></td><td>menor es mejor</td></tr>
+          <tr><td>CBO, acoplamiento</td><td><span class="pill p-mod">Modularidad</span><span class="pill p-reu">Reusabilidad</span></td></tr>
+          <tr><td>LCOM, falta de cohesión</td><td><span class="pill p-mod">Modularidad</span></td></tr>
+          <tr><td>WMC, métodos ponderados</td><td><span class="pill p-ana">Analizabilidad</span><span class="pill p-mof">Modificabilidad</span></td></tr>
+          <tr><td>Complejidad ciclomática</td><td><span class="pill p-ana">Analizabilidad</span><span class="pill p-tes">Testeabilidad</span></td></tr>
+          <tr><td>Complejidad cognitiva</td><td><span class="pill p-ana">Analizabilidad</span></td></tr>
+          <tr><td>Líneas duplicadas</td><td><span class="pill p-reu">Reusabilidad</span><span class="pill p-mof">Modificabilidad</span></td></tr>
+          <tr><td>Índice de mantenibilidad</td><td><span class="pill p-glo">Mantenibilidad global</span></td></tr>
+          <tr><td>Deuda técnica</td><td><span class="pill p-glo">Mantenibilidad global</span></td></tr>
         </tbody>
       </table>
-      <div class="sm"><b>Herramientas:</b> SonarQube, PHPMetrics (clases de V2), dependency-cruiser (dependencias y ciclos) y un analizador CK sobre ts-morph (clases de V3).</div>
     </div>
   </div>
+  <div class="src">Sub-características de la mantenibilidad según [47] ISO/IEC 25010.</div>
+</section>
+
+<!-- ============================================================ HERRAMIENTAS DE MEDICIÓN -->
+<section class="slide std" data-sec="met">
+  <div class="main">
+    <h2 class="t">Herramientas de medición</h2>
+    <div class="rule"></div>
+    <div class="body" style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:18px">
+      <div class="card out topline an" style="padding:16px 22px">
+        <div class="icl" style="justify-content:space-between"><span class="mid">SonarQube</span><span><span class="chip gray" style="margin:0">V2</span> <span class="chip" style="margin:0">V3</span></span></div>
+        <div class="txt" style="margin-top:12px">Complejidad, duplicación y deuda técnica en las dos versiones. Predomina en los estudios revisados.</div>
+      </div>
+      <div class="card out topline an a2" style="padding:16px 22px">
+        <div class="icl" style="justify-content:space-between"><span class="mid">PHPMetrics</span><span class="chip gray" style="margin:0">V2</span></div>
+        <div class="txt" style="margin-top:12px">Única opción para PHP con LCOM e índice de mantenibilidad por clase.</div>
+      </div>
+      <div class="card out topline an a3" style="padding:16px 22px">
+        <div class="icl" style="justify-content:space-between"><span class="mid">dependency-cruiser</span><span><span class="chip gray" style="margin:0">V2</span> <span class="chip" style="margin:0">V3</span></span></div>
+        <div class="txt" style="margin-top:12px">Acoplamiento por módulo y ciclos en TypeScript, con los alias del compilador resueltos.</div>
+      </div>
+      <div class="card out topline an a4" style="padding:16px 22px">
+        <div class="icl" style="justify-content:space-between"><span class="mid">Analizador CK</span><span class="chip" style="margin:0">V3</span></div>
+        <div class="txt" style="margin-top:12px">CBO, LCOM y WMC en TypeScript, con las mismas definiciones que PHPMetrics.</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Versiones y alternativas comparadas, en el material de apoyo.</div>
 </section>
 
 <!-- ============================================================ 11 DIVISOR OE1 -->
@@ -711,8 +614,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 12 GRADO DE MODULARIDAD DE V2 -->
 <section class="slide std" data-sec="oe1">
   <div class="main">
-    <div class="kicker">Objetivo específico 1 · Grado de modularidad de V2</div>
-    <h2 class="t">El grado de modularidad de V2 resultó bajo por descomposición y por concentración</h2>
+    <h2 class="t">Grado de modularidad de V2</h2>
     <div class="rule"></div>
     <div class="body" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px 16px">
       <div class="card out" style="padding:12px 18px">
@@ -757,8 +659,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 13 CALIFICACIÓN DE V2 -->
 <section class="slide std" data-sec="oe1">
   <div class="main">
-    <div class="kicker">Objetivo específico 1 · Mantenibilidad de V2</div>
-    <h2 class="t">En la escala del estudio, V2 calificó B, B, A, B, C y A</h2>
+    <h2 class="t">Mantenibilidad de V2</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:26px;align-items:center">
       <div class="col" style="width:668px;gap:9px">
@@ -791,19 +692,31 @@ body.present .ptr.on{opacity:1;transition:none}
   <div class="bignum">02</div>
 </section>
 
-<!-- ============================================================ 15 EL SISTEMA EN PANTALLA -->
-<section class="slide hero">
-  <div class="hk">Objetivo específico 2 · El sistema desarrollado</div>
-  <h2 class="ht">GENDocs V3 en pantalla: los reportes del administrador</h2>
-  <div class="hshot an z"><img src="img/sistema-reportes.png" alt="Pantalla de reportes de GENDocs V3 con el menú de módulos y dos gráficas de documentos generados"></div>
-  <div class="hc">Documentos generados por módulo y por usuario. El menú lateral sale de los módulos registrados en la base de datos. Datos ficticios.</div>
+<!-- ============================================================ FUNCIONALIDADES PRINCIPALES -->
+<section class="slide std" data-sec="oe2">
+  <div class="main">
+    <h2 class="t">Funcionalidades principales</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:18px;align-items:stretch">
+      <div class="card out an" style="width:300px;flex:none;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+        <div class="txt"><b>Un módulo por carrera</b></div>
+        <div class="nt">Consejos, Procesos, Documentos y Representantes</div>
+        <div class="shot f1" style="min-height:0;margin-top:4px"><img src="img/f-menu-carreras.png" alt="Menú lateral de GENDocs V3 con los módulos de cada carrera de la Unidad de Titulación" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
+      </div>
+      <div class="f1 col" style="gap:14px">
+        <div class="card out fn an a2"><div class="fl"><div class="txt"><b>Actas de grado</b></div><div class="nt">tribunal, asistencia y hoja de calificaciones</div></div><div class="shot fs"><img src="img/t-actas.png" alt="Tribunal de un acta de grado con presidente, miembros principales y tutor"></div></div>
+        <div class="card out fn an a3"><div class="fl"><div class="txt"><b>Consejos</b></div><div class="nt">miembros, presidente y asistencia</div></div><div class="shot fs"><img src="img/t-consejo.png" alt="Asistencia de una sesión de consejo con el presidente en primer lugar"></div></div>
+        <div class="card out fn an a4"><div class="fl"><div class="txt"><b>Procesos y plantillas</b></div><div class="nt">cada proceso con sus plantillas y su carpeta</div></div><div class="shot fs"><img src="img/t-procesos.png" alt="Lista de procesos con el número de plantillas de cada uno"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Capturas del sistema con datos ficticios.</div>
 </section>
 
 <!-- ============================================================ 15 METODOLOGÍA DE DESARROLLO -->
 <section class="slide std" data-sec="oe2">
   <div class="main">
-    <div class="kicker">Objetivo específico 2 · Metodología de desarrollo</div>
-    <h2 class="t">XP se adoptó porque sus prácticas actúan sobre el código que se mide</h2>
+    <h2 class="t">Metodología de desarrollo</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:30px;align-items:center">
       <div style="width:500px">
@@ -830,85 +743,24 @@ body.present .ptr.on{opacity:1;transition:none}
   <div class="src">Fuente: [61] Saleh, 2019, para los criterios de selección del marco de desarrollo.</div>
 </section>
 
-<!-- ============================================================ 16 ITERACIONES -->
-<section class="slide std" data-sec="oe2">
-  <div class="main">
-    <div class="kicker">Objetivo específico 2 · Planificación por iteraciones</div>
-    <h2 class="t">Una semana de diseño y seis iteraciones, de julio a octubre de 2026</h2>
-    <div class="rule"></div>
-    <div class="body col" style="gap:16px;justify-content:center">
-      <svg viewBox="0 0 1136 338" width="1136" height="338">
-        <g stroke="#D9E1EA" stroke-width="1.5"><line x1="486" y1="0" x2="486" y2="310"/><line x1="536" y1="0" x2="536" y2="310"/><line x1="746" y1="0" x2="746" y2="310"/><line x1="966" y1="0" x2="966" y2="310"/><line x1="1135" y1="0" x2="1135" y2="310"/><line x1="486" y1="310" x2="1135" y2="310" stroke="#bbb"/></g>
-        <g class="ax" font-size="20" fill="#5E5E5E" text-anchor="middle"><text x="511" y="332">jul.</text><text x="641" y="332">agosto</text><text x="856" y="332">septiembre</text><text x="1050" y="332">octubre</text></g>
-        <g font-size="24" font-weight="700" fill="#00345E">
-          <text x="0" y="30" style="font-family:Menlo,Consolas,monospace">I0</text><text x="0" y="74" style="font-family:Menlo,Consolas,monospace">I1</text><text x="0" y="118" style="font-family:Menlo,Consolas,monospace">I2</text><text x="0" y="162" style="font-family:Menlo,Consolas,monospace">I3</text><text x="0" y="206" style="font-family:Menlo,Consolas,monospace">I4</text><text x="0" y="250" style="font-family:Menlo,Consolas,monospace">I5</text><text x="0" y="294" style="font-family:Menlo,Consolas,monospace">I6</text>
-        </g>
-        <g font-size="24">
-          <text x="46" y="30">Diseño de la arquitectura por capas</text>
-          <text x="46" y="74">A. Núcleo de configuración dinámica</text>
-          <text x="46" y="118">B. Operación documental, M5 a M7</text>
-          <text x="46" y="162">B. Operación documental, M8 a M10</text>
-          <text x="46" y="206">C. Seguridad y trazabilidad</text>
-          <text x="46" y="250">D. Integración con servicios externos</text>
-          <text x="46" y="294">Refactorización por métricas y evaluación</text>
-        </g>
-        <rect x="488" y="8" width="46" height="30" rx="3" fill="#6C93B8"/>
-        <rect x="538" y="52" width="146" height="30" rx="3" fill="#00345E"/>
-        <rect x="688" y="96" width="146" height="30" rx="3" fill="#00345E"/>
-        <rect x="838" y="140" width="96" height="30" rx="3" fill="#00345E"/>
-        <rect x="938" y="184" width="96" height="30" rx="3" fill="#00345E"/>
-        <rect x="1038" y="228" width="46" height="30" rx="3" fill="#00345E"/>
-        <rect x="1088" y="272" width="46" height="30" rx="3" fill="#6C93B8"/>
-        <g font-size="24" fill="#1E1E1E">
-          <text x="544" y="31">27 al 31 de julio</text>
-          <text x="694" y="75">3 al 21 de agosto</text>
-          <text x="844" y="119">24 ago. al 11 sep.</text>
-          <text x="944" y="163">14 al 25 sep.</text>
-          <text x="930" y="207" text-anchor="end">28 sep. al 9 oct.</text>
-          <text x="1030" y="251" text-anchor="end">12 al 16 de octubre</text>
-          <text x="1080" y="295" text-anchor="end">19 al 23 de octubre</text>
-        </g>
-      </svg>
-      <div class="card soft sm" style="padding:10px 18px">Cada iteración cerró con <b>90 % o más</b> de los requisitos de su bloque, validados por la Secretaría de Facultad.</div>
-    </div>
-  </div>
-</section>
-
 <!-- ============================================================ 17 REQUISITOS -->
 <section class="slide std" data-sec="oe2">
   <div class="main">
-    <div class="kicker">Objetivo específico 2 · Requisitos del sistema</div>
-    <h2 class="t">Veinte requisitos funcionales, trazados a la entrevista y al cuestionario</h2>
+    <h2 class="t">Requisitos</h2>
     <div class="rule"></div>
-    <div class="body col" style="gap:20px;justify-content:center">
-      <div class="row" style="gap:12px">
-        <div class="card red f1 icl" style="padding:10px 14px"><div class="big" style="font-size:44px">20</div><div class="sm">requisitos funcionales</div></div>
-        <div class="card f1 icl" style="padding:10px 14px"><div class="big" style="font-size:44px">14</div><div class="sm">no funcionales</div></div>
-        <div class="card f1 icl" style="padding:10px 14px"><div class="big" style="font-size:44px">16</div><div class="sm">módulos funcionales</div></div>
-        <div class="card f1 icl" style="padding:10px 14px"><div class="big" style="font-size:44px">11</div><div class="sm">casos de uso</div></div>
-        <div class="card f1 icl" style="padding:10px 14px"><div class="big" style="font-size:44px">20</div><div class="sm">historias de usuario</div></div>
+    <div class="body col" style="gap:30px;justify-content:center">
+      <div class="row" style="gap:16px">
+        <div class="card red f1 icl" style="padding:20px 18px;gap:14px"><div class="big" style="font-size:62px">20</div><div class="sm">requisitos funcionales</div></div>
+        <div class="card f1 icl" style="padding:20px 18px;gap:14px"><div class="big" style="font-size:62px">14</div><div class="sm">no funcionales</div></div>
+        <div class="card f1 icl" style="padding:20px 18px;gap:14px"><div class="big" style="font-size:62px">16</div><div class="sm">módulos funcionales</div></div>
+        <div class="card f1 icl" style="padding:20px 18px;gap:14px"><div class="big" style="font-size:62px">11</div><div class="sm">casos de uso</div></div>
+        <div class="card f1 icl" style="padding:20px 18px;gap:14px"><div class="big" style="font-size:62px">20</div><div class="sm">historias de usuario</div></div>
       </div>
-      <div class="row" style="gap:12px">
-        <div class="card out topline f1" style="padding:10px 14px"><div class="icl"><span class="letter L-A">A</span><b class="sm">Configuración dinámica</b></div><div class="sm" style="margin-top:6px"><b class="g">5 requisitos</b> · I1</div></div>
-        <div class="card out topline f1" style="padding:10px 14px"><div class="icl"><span class="letter L-A">B</span><b class="sm">Operación documental</b></div><div class="sm" style="margin-top:6px"><b class="g">8 requisitos</b> · I2 e I3</div></div>
-        <div class="card out topline f1" style="padding:10px 14px"><div class="icl"><span class="letter L-A">C</span><b class="sm">Seguridad y trazabilidad</b></div><div class="sm" style="margin-top:6px"><b class="g">4 requisitos</b> · I4</div></div>
-        <div class="card out topline f1" style="padding:10px 14px"><div class="icl"><span class="letter L-A">D</span><b class="sm">Servicios externos</b></div><div class="sm" style="margin-top:6px"><b class="g">3 requisitos</b> · I5</div></div>
-      </div>
-      <div>
-        <div class="lbl" style="margin-bottom:6px">Ejemplo de trazabilidad</div>
-        <div class="row sm" style="gap:0;align-items:stretch">
-          <div class="card soft" style="width:236px;padding:8px 10px"><b>Entrevista</b> E2.1 y E2.3<br><b>Cuestionario</b> I2.1, media 4.78</div>
-          <div class="arrow" style="font-size:26px;width:24px">→</div>
-          <div class="card red" style="width:262px;padding:8px 12px"><b>RF-01</b><br>módulos y submódulos definidos en datos</div>
-          <div class="arrow" style="font-size:26px;width:24px">→</div>
-          <div class="card" style="width:108px;padding:8px 12px"><b>Módulo</b><br>M1</div>
-          <div class="arrow" style="font-size:26px;width:24px">→</div>
-          <div class="card" style="width:160px;padding:8px 12px"><b>Historia</b><br><span style="white-space:nowrap">HU-01</span><br>prioridad alta</div>
-          <div class="arrow" style="font-size:26px;width:24px">→</div>
-          <div class="card" style="width:122px;padding:8px 12px"><b>Iteración</b><br>I1</div>
-          <div class="arrow" style="font-size:26px;width:24px">→</div>
-          <div class="card f1" style="padding:8px 12px"><b>Evidencia</b><br>Anexo D</div>
-        </div>
+      <div class="row" style="gap:16px">
+        <div class="card out topline f1" style="padding:18px 18px"><div class="icl"><span class="letter L-A">A</span><b class="txt">Configuración dinámica</b></div><div class="txt" style="margin-top:12px"><b class="g">5 requisitos</b></div></div>
+        <div class="card out topline f1" style="padding:18px 18px"><div class="icl"><span class="letter L-A">B</span><b class="txt">Operación documental</b></div><div class="txt" style="margin-top:12px"><b class="g">8 requisitos</b></div></div>
+        <div class="card out topline f1" style="padding:18px 18px"><div class="icl"><span class="letter L-A">C</span><b class="txt">Seguridad y trazabilidad</b></div><div class="txt" style="margin-top:12px"><b class="g">4 requisitos</b></div></div>
+        <div class="card out topline f1" style="padding:18px 18px"><div class="icl"><span class="letter L-A">D</span><b class="txt">Servicios externos</b></div><div class="txt" style="margin-top:12px"><b class="g">3 requisitos</b></div></div>
       </div>
     </div>
   </div>
@@ -917,8 +769,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 18 ARQUITECTURA -->
 <section class="slide std" data-sec="oe2">
   <div class="main">
-    <div class="kicker">Objetivo específico 2 · Arquitectura de software</div>
-    <h2 class="t">Monolito modular de cuatro capas, con módulos de frontera explícita</h2>
+    <h2 class="t">Arquitectura</h2>
     <div class="rule"></div>
     <div class="body col" style="gap:14px;justify-content:center">
       <div class="layer" style="padding:14px 12px 14px 0"><div class="ln">Presentación</div>
@@ -957,8 +808,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 19 ESTRUCTURA V2 FRENTE A V3 -->
 <section class="slide std" data-sec="oe2">
   <div class="main">
-    <div class="kicker">Objetivo específico 2 · Grado de modularidad</div>
-    <h2 class="t">La unidad de código pasa de la capa técnica al módulo funcional</h2>
+    <h2 class="t">Arquitectura: V2 frente a V3</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:0;align-items:center">
       <div class="card out f1" style="border-top:5px solid var(--v2);padding:14px 18px 16px">
@@ -1006,45 +856,36 @@ body.present .ptr.on{opacity:1;transition:none}
   <div class="src">Fuente: PHPMetrics sobre el backend de GENDocs V2 (un ciclo entre tareas en cola y servicios); arquitectura de GENDocs V3, con dependencias en un solo sentido hacia tres paquetes transversales.</div>
 </section>
 
-<!-- ============================================================ 20 CONFIGURACIÓN DINÁMICA -->
+<!-- ============================================================ CONFIGURACIÓN DINÁMICA: REGISTRO DE UNA CARRERA -->
 <section class="slide std" data-sec="oe2">
   <div class="main">
-    <div class="kicker">Objetivo específico 2 · Configuración dinámica de módulos</div>
-    <h2 class="t">Un proceso nuevo se registra en datos, sin cambiar el código</h2>
+    <h2 class="t">Configuración dinámica de módulos</h2>
     <div class="rule"></div>
-    <div class="body row" style="gap:0;align-items:center">
-      <div class="col" style="width:336px;gap:12px">
-        <div class="lbl">En la interfaz</div>
-        <div class="card red" style="padding:14px 18px"><div class="sm"><b>Registrar carrera</b></div><div class="sm" style="margin-top:4px">crea su módulo, cuatro submódulos, carpetas y plantillas</div></div>
-        <div class="card soft" style="padding:14px 18px"><div class="sm"><b>Iniciar año</b></div><div class="nt" style="margin-top:4px">cinco verificaciones; conserva el historial</div></div>
+    <div class="body row" style="gap:22px;align-items:stretch">
+      <div class="col" style="width:290px;flex:none;gap:6px">
+        <div class="lbl">Registrar una carrera</div>
+        <div class="shot" style="align-self:flex-start"><img src="img/f-carrera.png" alt="Formulario para registrar una carrera nueva" style="width:100%;display:block"></div>
       </div>
-      <div class="arrow" style="width:44px">→</div>
-      <div class="col" style="width:306px;gap:10px">
-        <div class="lbl">En la base de datos</div>
-        <div class="card out mono g" style="padding:8px 14px">modules</div>
-        <div class="card out mono g" style="padding:8px 14px">submodules_modules</div>
-        <div class="card out mono g" style="padding:8px 14px">careers</div>
-        <div class="card out mono g" style="padding:8px 14px">year_module</div>
-      </div>
-      <div class="arrow" style="width:44px">→</div>
-      <div class="col f1" style="gap:8px">
-        <div class="lbl">Se deriva sin cambiar el código</div>
-        <div class="card sm" style="padding:8px 14px"><b>Menú lateral</b></div>
-        <div class="card sm" style="padding:8px 14px"><b>Ruta dinámica</b></div>
-        <div class="card sm" style="padding:8px 14px"><b>Vista:</b> una de catorce existentes</div>
-        <div class="card sm" style="padding:8px 14px"><b>Carpetas en la nube</b></div>
-        <div class="card sm" style="padding:8px 14px"><b>Numeración anual</b></div>
+      <div class="f1 col" style="gap:6px">
+        <div class="lbl">Al pulsar Crear, sin cambiar el código</div>
+        <div class="cas an"><span class="tg db">Datos</span><span>Carrera registrada</span></div>
+        <div class="cas an a2"><span class="tg am">Datos y Drive</span><span>Módulo de la carrera, con su carpeta</span></div>
+        <div class="cas an a3"><span class="tg am">Datos y Drive</span><span>Año vigente del módulo, con su carpeta</span></div>
+        <div class="cas an a4"><span class="tg dr">Drive</span><span>Tres plantillas base: compilación, general y separador</span></div>
+        <div class="cas an a5"><span class="tg db">Datos</span><span>Cuatro submódulos: Consejos, Procesos, Documentos y Representantes</span></div>
+        <div class="cas an a6"><span class="tg dr">Drive</span><span>Carpetas de Procesos y de Consejos del año</span></div>
+        <div class="cas an a7"><span class="tg db">Datos</span><span>Tres modalidades de titulación vinculadas</span></div>
+        <div class="card red an a9" style="padding:9px 16px;margin-top:4px"><div class="sm">Menú, rutas y permisos salen de estos registros; la numeración arranca en 1 con el primer documento del año.</div></div>
       </div>
     </div>
   </div>
-  <div class="src">GENDocs V2 definía la estructura de módulos en el código fuente [14] y su reinicio anual eliminaba registros.</div>
+  <div class="src">Antes de crear se verifica un nombre único, un código de módulo válido y que existan plantillas de origen. Captura con datos ficticios.</div>
 </section>
 
 <!-- ============================================================ 21 NUBE -->
 <section class="slide std" data-sec="oe2">
   <div class="main">
-    <div class="kicker">Objetivo específico 2 · Organización automatizada en la nube</div>
-    <h2 class="t">Las carpetas en la nube se crean solas por módulo, año y submódulo</h2>
+    <h2 class="t">Organización automatizada de archivos en la nube</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:20px;align-items:center">
       <div class="f1">
@@ -1075,43 +916,89 @@ body.present .ptr.on{opacity:1;transition:none}
   <div class="src">Origen: entrevista, E1.2 (pérdida de acceso por cuentas personales) y E2.4; cuestionario, I2.2 (media 4.56).</div>
 </section>
 
-<!-- ============================================================ 22 ACCESO -->
+<!-- ============================================================ CONTROL DE ACCESO GRANULAR -->
 <section class="slide std" data-sec="oe2">
   <div class="main">
-    <div class="kicker">Objetivo específico 2 · Control de acceso granular</div>
-    <h2 class="t">El acceso se concede por rol, módulo, submódulo y carrera</h2>
+    <h2 class="t">Control de acceso granular</h2>
     <div class="rule"></div>
-    <div class="body row" style="gap:24px;align-items:center">
-      <div class="col f1" style="gap:6px">
-        <div class="row" style="gap:10px;align-items:stretch">
-          <div class="card f1" style="padding:8px 14px"><div class="sm"><b>Rol</b></div><div class="nt">cinco roles</div></div>
-          <div class="card" style="width:262px;padding:8px 14px"><div class="sm"><b>Módulo y submódulo</b></div><div class="nt">pares concedidos</div></div>
-          <div class="card f1" style="padding:8px 14px"><div class="sm"><b>Carrera</b></div><div class="nt">en actas de grado</div></div>
-        </div>
-        <div style="text-align:center;color:var(--g);font-size:26px;line-height:1">↓</div>
-        <div class="card red icl" style="padding:10px 16px"><svg class="ic lg"><use href="#i-key"/></svg><div class="sm">Al iniciar sesión, el servidor firma un token con el rol, los pares y las carreras</div></div>
-        <div style="text-align:center;color:var(--g);font-size:26px;line-height:1">↓</div>
-        <div class="row" style="gap:8px;align-items:stretch">
-          <div class="guard f1"><div>¿Token válido?</div><span class="deny">401</span></div>
-          <div class="guard f1"><div>¿Rol permitido?</div><span class="deny">403</span></div>
-          <div class="guard f1"><div>¿Submódulo concedido?</div><span class="deny">403</span></div>
-          <div class="guard f1 ok"><svg class="ic"><use href="#i-check"/></svg><div>Petición atendida</div></div>
-        </div>
-        <div class="nt" style="margin-top:6px">Un cambio de permiso se aplica de inmediato a la sesión abierta.</div>
+    <div class="body row" style="gap:26px;align-items:stretch">
+      <div style="width:540px;flex:none">
+        <div class="row legend" style="gap:0"><span style="width:369px;margin:0">Administrador</span><span style="width:171px;margin:0">Secretaria</span></div>
+        <div class="shot an z" style="margin-top:6px"><video src="video/op-permiso.mp4" poster="video/op-permiso.jpg" muted loop playsinline preload="auto" style="width:540px;height:437px"></video></div>
       </div>
-      <div style="width:440px">
-        <div class="shot" style="width:440px"><video src="video/op-accesos.mp4" poster="video/op-accesos.jpg" muted loop playsinline preload="auto" style="width:100%" aria-label="Clip: el administrador marca módulos y submódulos en el árbol de accesos de un usuario"></video></div>
-        <div class="nt" style="margin-top:8px">Árbol de accesos de un usuario</div>
+      <div class="f1 col" style="gap:12px">
+        <div class="lbl">Un permiso combina</div>
+        <div><span class="chip solid">Rol</span><span class="chip">Módulo y submódulo</span><span class="chip">Carrera, en actas de grado</span></div>
+        <div class="lbl" style="margin-top:6px">Al guardar un permiso</div>
+        <div class="step-n an a2"><span class="letter L-A">1</span><span class="sm">El servidor avisa por socket a la sesión del usuario</span></div>
+        <div class="step-n an a3"><span class="letter L-A">2</span><span class="sm">El navegador pide un token nuevo con los permisos</span></div>
+        <div class="step-n an a4"><span class="letter L-A">3</span><span class="sm">El menú se rearma sin recargar la página</span></div>
+        <div class="nt" style="margin-top:auto">Cada petición se valida contra el token: 401 sin sesión, 403 sin permiso.</div>
       </div>
     </div>
   </div>
+  <div class="src">Clip del sistema con datos ficticios: el administrador concede el módulo Software y el menú de la otra sesión lo muestra al instante.</div>
+</section>
+
+<!-- ============================================================ CONSEJOS -->
+<section class="slide std" data-sec="oe2">
+  <div class="main">
+    <h2 class="t">Consejos</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:24px;align-items:stretch">
+      <div class="col" style="width:600px;flex:none;gap:12px">
+        <div class="shot an"><img src="img/f-consejo.png" alt="Asistencia de una sesión de consejo con el presidente en primer lugar" style="width:100%;display:block"></div>
+        <div class="card f1 an a2" style="padding:12px 18px;display:flex;flex-direction:column;justify-content:space-around">
+          <div class="sm icl"><svg class="ic g"><use href="#i-users"/></svg>Miembros por defecto de cada módulo</div>
+          <div class="sm icl"><svg class="ic g"><use href="#i-users"/></svg>Principales con su suplente</div>
+          <div class="sm icl"><svg class="ic g"><use href="#i-target"/></svg>Un solo presidente, siempre primero</div>
+          <div class="sm icl"><svg class="ic g"><use href="#i-shield"/></svg>Sin dos consejos a la misma hora con un miembro en común</div>
+          <div class="sm icl"><svg class="ic g"><use href="#i-lock"/></svg>Consejo cerrado: asistencia congelada</div>
+        </div>
+      </div>
+      <div class="card red f1 an a3" style="padding:16px 22px;display:flex;flex-direction:column;gap:10px">
+        <div class="lbl">Recopilación de la sesión</div>
+        <div class="txt">Los documentos del consejo se unen en un solo Word, con encabezado y separadores.</div>
+        <div class="lbl" style="margin-top:6px">Problema</div>
+        <div class="sm">Unirlos por la API de Google chocaba con su límite de llamadas.</div>
+        <div class="lbl" style="margin-top:6px">Solución</div>
+        <div class="sm">Cada documento se descarga una vez y se une en el servidor, con una reconstrucción en TypeScript de la librería de PHP que usaba GENDocs V2.</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Captura del sistema con datos ficticios: asistencia de una sesión con el presidente en primer lugar.</div>
+</section>
+
+<!-- ============================================================ NUMERACIÓN -->
+<section class="slide std" data-sec="oe2">
+  <div class="main">
+    <h2 class="t">Numeración</h2>
+    <div class="rule"></div>
+    <div class="body col" style="gap:16px">
+      <div class="row f1" style="gap:24px;align-items:stretch;min-height:0">
+        <div class="shot an" style="width:420px;flex:none;align-self:flex-start"><img src="img/f-numeracion.png" alt="Numeración de un consejo: números usados, en cola y próximo disponible" style="width:100%;display:block"></div>
+        <div class="f1 col" style="gap:12px;justify-content:center">
+          <div class="lbl">En un consejo</div>
+          <div class="nstrip"><span class="nt9">9</span><span class="nt9">10</span><span class="nt9 r">11</span><span class="nt9 q">12</span><span class="nt9 q">13</span><span class="nt9">14</span><span class="nt9">15</span><span class="sm mut" style="margin-left:8px">próximo <b>16</b></span></div>
+          <div class="legend"><span><i class="sw" style="background:#22C55E"></i>usado</span><span><i class="sw" style="background:#5DB8F2"></i>en cola</span></div>
+          <div class="sm an" style="animation-delay:1.2s">Se eliminan los documentos 11, 12 y 13: sus números quedan <b>en cola</b>.</div>
+          <div class="sm an" style="animation-delay:3.4s">El consejo los vuelve a usar: la secuencia no deja huecos.</div>
+        </div>
+      </div>
+      <div class="row an a3" style="gap:14px;align-items:stretch">
+        <div class="card f1" style="padding:10px 16px"><div class="sm"><b>Por módulo y año</b></div><div class="nt">en actas de grado, por carrera y año</div></div>
+        <div class="card f1" style="padding:10px 16px"><div class="sm"><b>Rangos reservados</b></div><div class="nt">para un consejo; un número saltado también queda reservado</div></div>
+        <div class="card f1" style="padding:10px 16px"><div class="sm"><b>Año nuevo</b></div><div class="nt">solo con consejos y actas cerrados; el historial se conserva</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Captura del sistema con datos ficticios: números usados, en cola y próximo disponible de un consejo.</div>
 </section>
 
 <!-- ============================================================ 23 EL SISTEMA EN OPERACIÓN, 1 DE 2 -->
 <section class="slide std" data-sec="oe2">
   <div class="main">
-    <div class="kicker">Objetivo específico 2 · El sistema en operación (1 de 2)</div>
-    <h2 class="t">La secretaria elige cuatro datos y el sistema hace el resto</h2>
+    <h2 class="t">Generación de un documento</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:26px">
       <div style="width:570px">
@@ -1134,8 +1021,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 24 EL SISTEMA EN OPERACIÓN, 2 DE 2 -->
 <section class="slide std" data-sec="oe2">
   <div class="main">
-    <div class="kicker">Objetivo específico 2 · El sistema en operación (2 de 2)</div>
-    <h2 class="t">La plantilla se convierte en documento, con su número y sus datos</h2>
+    <h2 class="t">De la plantilla al documento</h2>
     <div class="rule"></div>
     <div class="body col" style="gap:10px">
       <div class="row" style="gap:0;align-items:flex-start">
@@ -1159,6 +1045,28 @@ body.present .ptr.on{opacity:1;transition:none}
   <div class="src">Resolución generada por el sistema con datos ficticios. Los recuadros marcan cada variable de la plantilla y el valor que la reemplazó.</div>
 </section>
 
+<!-- ============================================================ ACTAS DE GRADO -->
+<section class="slide std" data-sec="oe2">
+  <div class="main">
+    <h2 class="t">Actas de grado</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:22px;align-items:stretch">
+      <div class="col" style="width:560px;flex:none;gap:12px">
+        <div class="shot an"><img src="img/f-actas.png" alt="Tribunal de un acta de grado con presidente, miembros principales y tutor" style="width:100%;display:block"></div>
+        <div class="card f1 an a4" style="padding:10px 16px"><div class="sm"><b>Carga masiva</b></div><div class="nt">cada fila se marca como correcta, advertencia o error antes de registrarse</div></div>
+        <div class="card f1 an a5" style="padding:10px 16px"><div class="sm"><b>Cierre</b></div><div class="nt">sin fecha, aula o documento generado, el acta no se cierra</div></div>
+      </div>
+      <div class="f1 col" style="gap:12px">
+        <div class="card out topline f1 an" style="padding:10px 16px"><div class="sm"><b>Tribunal</b></div><div class="nt">presidente, dos principales con su suplente y tutor</div></div>
+        <div class="card out topline f1 an a2" style="padding:10px 16px"><div class="sm"><b>Sin cruces de horario</b></div><div class="nt">un docente que asiste o un aula no pueden estar en dos defensas superpuestas</div></div>
+        <div class="card out topline f1 an a3" style="padding:10px 16px"><div class="sm"><b>Estudiante habilitado</b></div><div class="nt">créditos, horas de vinculación y de prácticas frente a lo que exige su carrera</div></div>
+        <div class="card out topline f1 an a4" style="padding:10px 16px"><div class="sm"><b>Hoja de calificaciones</b></div><div class="nt">una por acta en Google Sheets, generada en cola</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Captura del sistema con datos ficticios: tribunal de un acta con presidente, miembros principales y tutor.</div>
+</section>
+
 <!-- ============================================================ 24 DIVISOR OE3 -->
 <section class="slide div">
   <div class="bar"></div>
@@ -1171,8 +1079,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 25 CONDICIONES -->
 <section class="slide std" data-sec="oe3">
   <div class="main">
-    <div class="kicker">Objetivo específico 3 · Condiciones de la evaluación</div>
-    <h2 class="t">Mismas métricas y herramientas, con cifras normalizadas por tamaño</h2>
+    <h2 class="t">Condiciones de la evaluación</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:26px;align-items:center">
       <div style="width:580px">
@@ -1190,8 +1097,6 @@ body.present .ptr.on{opacity:1;transition:none}
             <rect x="0" y="262" width="352" height="26" fill="#00345E"/><text x="360" y="283" font-weight="700">220 · 2.5 veces</text>
           </g>
         </svg>
-        <div class="lbl" style="margin:12px 0 6px">Unidades medidas, de V2 a V3</div>
-        <div><span class="chip gray" style="margin-bottom:0">253 → 435 clases</span><span class="chip gray" style="margin:0">276 → 534 módulos</span></div>
       </div>
       <div class="col f1" style="gap:10px">
         <div class="lbl">Cómo se normalizó</div>
@@ -1208,8 +1113,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 26 PERFIL DE MODULARIDAD -->
 <section class="slide std" data-sec="oe3">
   <div class="main">
-    <div class="kicker">Objetivo específico 3 · Grado de modularidad</div>
-    <h2 class="t">La versión modular gana los cuatro componentes del perfil</h2>
+    <h2 class="t">Grado de modularidad: V2 frente a V3</h2>
     <div class="rule"></div>
     <div class="body col" style="gap:16px;justify-content:center">
       <div class="pr"><div class="pl">Criterio de descomposición</div>
@@ -1238,8 +1142,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 27 MANTENIBILIDAD -->
 <section class="slide std" data-sec="oe3">
   <div class="main">
-    <div class="kicker">Objetivo específico 3 · Mantenibilidad</div>
-    <h2 class="t">27 de 37 comparaciones favorecen a la versión modular</h2>
+    <h2 class="t">Mantenibilidad: V2 frente a V3</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:28px;align-items:center">
       <div style="width:700px">
@@ -1280,8 +1183,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 28 CALIFICACIÓN Y REQUISITOS -->
 <section class="slide std" data-sec="oe3">
   <div class="main">
-    <div class="kicker">Objetivo específico 3 · Calificación y requisitos</div>
-    <h2 class="t">Cinco de seis calificaciones en A y los veinte requisitos cumplidos</h2>
+    <h2 class="t">Calificación y requisitos</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:16px;align-items:center">
       <div style="width:592px">
@@ -1335,8 +1237,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 29 INCIDENCIA -->
 <section class="slide std" data-sec="oe3">
   <div class="main">
-    <div class="kicker">Objetivo específico 3 · Respuesta a la pregunta de investigación</div>
-    <h2 class="t">El grado de modularidad incide directamente en tres <span style="white-space:nowrap">sub-características</span> y parcialmente en dos</h2>
+    <h2 class="t">Incidencia del grado de modularidad</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:26px;align-items:center">
       <div style="width:560px">
@@ -1374,14 +1275,13 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 30 CONCLUSIONES -->
 <section class="slide std" data-sec="con">
   <div class="main">
-    <div class="kicker">Conclusiones</div>
-    <h2 class="t">Los tres objetivos específicos se cumplieron y, con ellos, el general</h2>
+    <h2 class="t">Conclusiones</h2>
     <div class="rule"></div>
-    <div class="body col" style="gap:14px">
-      <div class="row f1" style="gap:16px">
-        <div class="card out topline f1" style="padding:14px 18px"><div class="lbl">Objetivo 1 · Analizar</div><div class="big" style="margin:6px 0 2px;font-size:48px">34.78 %</div><div class="nt">de clases cohesionadas en V2</div><div class="sm" style="margin-top:8px">Grado de modularidad <b>bajo</b>: capas técnicas, tres ciclos y poca cohesión.</div></div>
-        <div class="card out topline f1" style="padding:14px 18px"><div class="lbl">Objetivo 2 · Implementar</div><div class="big" style="margin:6px 0 2px;font-size:48px">16 módulos</div><div class="nt">y 20 requisitos funcionales</div><div class="sm" style="margin-top:8px">Monolito modular con <b>las tres capacidades</b> del objetivo.</div></div>
-        <div class="card out topline f1" style="padding:14px 18px"><div class="lbl">Objetivo 3 · Evaluar</div><div class="big" style="margin:6px 0 2px;font-size:48px">27 de 37</div><div class="nt">comparaciones a favor de V3</div><div class="sm" style="margin-top:8px">Sin ciclos, deuda técnica <b>3.0 veces menor</b> y 20 de 20 requisitos.</div></div>
+    <div class="body col" style="gap:24px;justify-content:center">
+      <div class="row" style="gap:16px">
+        <div class="card out topline f1" style="padding:18px 22px"><div class="lbl">Objetivo 1 · Analizar</div><div class="big" style="margin:6px 0 2px;font-size:48px">34.78 %</div><div class="nt">de clases cohesionadas en V2: grado de modularidad <b>bajo</b></div></div>
+        <div class="card out topline f1" style="padding:18px 22px"><div class="lbl">Objetivo 2 · Implementar</div><div class="big" style="margin:6px 0 2px;font-size:48px">16 módulos</div><div class="nt">y 20 requisitos funcionales, con las tres capacidades del objetivo</div></div>
+        <div class="card out topline f1" style="padding:18px 22px"><div class="lbl">Objetivo 3 · Evaluar</div><div class="big" style="margin:6px 0 2px;font-size:48px">27 de 37</div><div class="nt">comparaciones a favor de V3, sin ciclos y con 20 de 20 requisitos</div></div>
       </div>
       <div class="card red" style="padding:12px 20px">
         <div class="sm">Un grado de modularidad mayor incide <b>directamente</b> en modularidad, reusabilidad y modificabilidad, y <b>parcialmente</b> en analizabilidad y testeabilidad.</div>
@@ -1394,8 +1294,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ 31 RECOMENDACIONES -->
 <section class="slide std" data-sec="con">
   <div class="main">
-    <div class="kicker">Recomendaciones</div>
-    <h2 class="t">Cuatro recomendaciones para la facultad y para estudios posteriores</h2>
+    <h2 class="t">Recomendaciones</h2>
     <div class="rule"></div>
     <div class="body" style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px">
       <div class="card out" style="display:flex;gap:18px;align-items:center"><svg class="ic lg g" style="width:46px;height:46px"><use href="#i-server"/></svg><div><div class="txt"><b>Operación por la facultad</b></div><div class="nt" style="margin-top:4px">Asumir el sistema con su procedimiento de despliegue y respaldo.</div></div></div>
@@ -1430,152 +1329,193 @@ body.present .ptr.on{opacity:1;transition:none}
   <div class="bignum">A</div>
 </section>
 
-<!-- ============================================================ A2 INDICADORES EN CONTRA, ACOPLAMIENTO -->
+<!-- ============================================================ A MAPEO SISTEMÁTICO -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Indicadores con lectura condicionada (1 de 2)</div>
-    <h2 class="t">Seis indicadores favorecen a V2: cuatro son de acoplamiento</h2>
+    <h2 class="t">Mapeo sistemático</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:36px">
+      <div style="width:500px">
+        <div class="lbl" style="margin-bottom:8px">Mapeo sistemático en ocho bases</div>
+        <svg viewBox="0 0 500 330" width="500" height="330">
+          <g font-size="24">
+            <polygon points="0,0 500,0 472,74 28,74" fill="#DFE6EE"/>
+            <text x="250" y="47" text-anchor="middle"><tspan font-weight="700" font-size="32">9,997</tspan> registros brutos</text>
+            <polygon points="32,84 468,84 440,158 60,158" fill="#C5D2DF"/>
+            <text x="250" y="131" text-anchor="middle"><tspan font-weight="700" font-size="32">8,139</tspan> sin duplicados</text>
+            <polygon points="64,168 436,168 408,242 92,242" fill="#6C93B8"/>
+            <text x="250" y="215" text-anchor="middle" fill="#fff"><tspan font-weight="700" font-size="32">408</tspan> elegibles</text>
+            <polygon points="96,252 404,252 376,330 124,330" fill="#00345E"/>
+            <text x="250" y="301" text-anchor="middle" fill="#fff"><tspan font-weight="700" font-size="32">32</tspan> estudios</text>
+          </g>
+        </svg>
+      </div>
+      <div class="f1 col" style="gap:16px;justify-content:center">
+        <div class="card">
+          <div class="lbl">De monolito a modular, caso de estudio [5]</div>
+          <div class="row" style="margin-top:10px;gap:14px">
+            <div style="width:150px"><div class="mid" style="font-size:30px;white-space:nowrap">−75 %</div><div class="nt">acoplamiento (CBO)</div></div>
+            <div class="f1"><div class="mid" style="font-size:30px;white-space:nowrap">−72 a −76 %</div><div class="nt">complejidad ciclomática</div></div>
+            <div class="f1"><div class="mid" style="font-size:30px;white-space:nowrap">−88 a −94 %</div><div class="nt">deuda técnica</div></div>
+          </div>
+        </div>
+        <div class="card red" style="display:flex;gap:20px;align-items:center">
+          <div class="big" style="font-size:72px;white-space:nowrap">2<span style="font-size:36px"> de 32</span></div>
+          <div class="sm">estudios tratan la gestión documental académica: las tesis de GENDocs V1 y V2</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuente: [5] Milić y Makajić-Nikolić, 2022; [13], [14] tesis de GENDocs. Los 32 estudios son 30 artículos y 2 tesis; protocolo de [19] Kitchenham, 2015, y [20], [21] Petersen, 2008 y 2015.</div>
+</section>
+
+<!-- ============================================================ A CRITERIOS DEL MAPEO -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Criterios de inclusión y exclusión</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:28px">
+      <div class="f1 rf sp">
+        <div class="grp">Inclusión</div>
+        <div><b>CI1</b>Evaluación de la mantenibilidad con métricas estáticas</div>
+        <div><b>CI2</b>Arquitecturas modulares, microservicios o sistemas descompuestos</div>
+        <div><b>CI3</b>Uso o validación de herramientas de análisis estático</div>
+        <div><b>CI4</b>Relación cuantitativa entre acoplamiento, cohesión o complejidad y mantenibilidad</div>
+        <div><b>CI5</b>Revistas o conferencias con arbitraje, o repositorios universitarios verificados</div>
+      </div>
+      <div class="f1 rf sp">
+        <div class="grp">Exclusión</div>
+        <div><b>CE1</b>Solo seguridad, rendimiento o confiabilidad, sin relación con la mantenibilidad</div>
+        <div><b>CE2</b>Dominios no transferibles a la gestión documental</div>
+        <div><b>CE3</b>Estudios teóricos sin validación empírica ni casos de estudio</div>
+        <div><b>CE4</b>Enfoque puramente cualitativo o idiomas no accesibles</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuente: Tabla B1 del Anexo B; protocolo de [19] Kitchenham, 2015.</div>
+</section>
+
+<!-- ============================================================ A VALIDACIÓN DE LOS INSTRUMENTOS -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Validación de los instrumentos</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:16px">
+      <div class="col" style="width:300px;gap:12px">
+        <div class="card out" style="padding:12px 16px">
+          <div class="icl"><svg class="ic g"><use href="#i-chat"/></svg><b class="sm">Entrevista</b></div>
+          <div class="sm" style="margin-top:4px">12 preguntas</div>
+          <div class="nt">secretaria de facultad</div>
+        </div>
+        <div class="card out" style="padding:12px 16px">
+          <div class="icl"><svg class="ic g"><use href="#i-clip"/></svg><b class="sm">Cuestionario</b></div>
+          <div class="sm" style="margin-top:4px">15 ítems</div>
+          <div class="nt">9 secretarias de carrera</div>
+        </div>
+        <div class="card soft f1" style="padding:12px 16px">
+          <div class="sm"><b>Tres bloques:</b> experiencia, necesidades y aceptación</div>
+        </div>
+      </div>
+      <div class="card f1" style="padding:14px 18px">
+        <div class="lbl">Juicio de tres expertos, de 1 a 5</div>
+        <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:24px;line-height:1.2">
+          <tr class="mut"><td></td><td style="text-align:right">Entrevista</td><td style="text-align:right;padding-left:14px">Cuestionario</td></tr>
+          <tr><td style="padding:7px 0">Claridad</td><td style="text-align:right"><b>4.22</b></td><td style="text-align:right"><b>4.31</b></td></tr>
+          <tr><td style="padding:7px 0">Coherencia</td><td style="text-align:right"><b>4.28</b></td><td style="text-align:right"><b>4.31</b></td></tr>
+          <tr><td style="padding:7px 0">Relevancia</td><td style="text-align:right"><b>4.22</b></td><td style="text-align:right"><b>4.29</b></td></tr>
+        </table>
+        <div class="sm" style="margin-top:16px">Los <b>27 reactivos</b> quedaron en banda alta o muy alta.</div>
+      </div>
+      <div class="card f1" style="padding:14px 18px">
+        <div class="lbl">Confiabilidad del cuestionario</div>
+        <svg viewBox="0 0 360 280" width="360" height="280" style="margin-top:6px">
+          <g font-size="24">
+            <text x="0" y="35">α global</text>     <rect x="124" y="14" width="174" height="28" fill="#00345E"/><text x="304" y="36" font-weight="700">0.83</text>
+            <text x="0" y="81">α bloque 1</text>   <rect x="124" y="60" width="160" height="28" fill="#6C93B8"/><text x="290" y="82">0.76</text>
+            <text x="0" y="127">α bloque 2</text>  <rect x="124" y="106" width="168" height="28" fill="#6C93B8"/><text x="298" y="128">0.80</text>
+            <text x="0" y="173">α bloque 3</text>  <rect x="124" y="152" width="164" height="28" fill="#6C93B8"/><text x="294" y="174">0.78</text>
+            <text x="0" y="219">KR-20</text>       <rect x="124" y="198" width="164" height="28" fill="#00345E"/><text x="294" y="220" font-weight="700">0.78</text>
+            <line x1="124" y1="240" x2="346" y2="240" stroke="#bbb"/>
+            <line x1="281.5" y1="6" x2="281.5" y2="240" stroke="#1E1E1E" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="281.5" y="268" fill="#5E5E5E" text-anchor="middle">umbral 0.75</text>
+          </g>
+          <g class="ax" font-size="20" fill="#5E5E5E"><text x="124" y="264" text-anchor="middle">0</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuente: [56] Lawshe, 1975; [57] Cronbach, 1951; [58] Kuder y Richardson, 1937. Jueces: docentes de la FISEI con cuarto nivel.</div>
+</section>
+
+<!-- ============================================================ N-CALC2 CÓMO SE CALCULÓ: INSTRUMENTOS -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Cálculo de los instrumentos</h2>
     <div class="rule"></div>
     <div class="body">
       <table class="tb">
-        <tr><th style="width:268px">Indicador ↓</th><th style="width:116px">V2</th><th style="width:116px">V3</th><th>Causa y evidencia</th></tr>
-        <tr><td><b>CBO</b>, media y mediana</td><td>1.38; 0</td><td>1.86; 1</td><td>Cada dependencia inyectada y cada objeto de transferencia cuenta como vecino. Sobre el umbral hay menos clases: 8.05 % contra 8.70 %.</td></tr>
-        <tr><td><b>Acoplamiento medio</b> por paquete</td><td>2.13</td><td>4.65</td><td>129 de 172 aristas existen por construcción y apuntan a paquetes estables, sin ciclos.</td></tr>
-        <tr><td><b>Densidad</b> del grafo de paquetes</td><td>0.0968</td><td>0.1291</td><td>La unidad no es la misma. Con carpeta de primer nivel en las dos versiones se invierte: 0.1471 contra 0.1291.</td></tr>
+        <tr><th style="width:262px">Cifra</th><th>Cómo se calcula</th><th style="width:330px">Cuenta</th></tr>
+        <tr><td><b>Media Likert</b>, 4.78</td><td>suma de las respuestas, de 1 a 5, entre 9</td><td>(2·4 + 7·5) ÷ 9 = 43 ÷ 9</td></tr>
+        <tr><td><b>Porcentaje</b>, 88.9 %</td><td>respuestas «Sí» entre 9</td><td>8 ÷ 9; con 7 ÷ 9, 77.8 %</td></tr>
+        <tr><td><b>Juicio de expertos</b>, 4.22</td><td>promedio de tres jueces por criterio, de 1 a 5</td><td>por reactivo y por instrumento</td></tr>
+        <tr><td><b>CVR</b>, 1.00 y 0.33</td><td>(nₑ − N/2) ÷ (N/2), con N = 3 jueces</td><td>3 de 3: 1.5 ÷ 1.5; 2 de 3: 0.5 ÷ 1.5</td></tr>
+        <tr><td><b>Alfa de Cronbach</b>, 0.83</td><td>k/(k−1) · (1 − Σ varianzas de ítem ÷ varianza del total)</td><td>k = 9 ítems Likert</td></tr>
+        <tr><td><b>KR-20</b>, 0.78</td><td>k/(k−1) · (1 − Σ p·q ÷ varianza del total)</td><td>k = 5 ítems dicotómicos</td></tr>
+        <tr><td><b>Muestra</b>, n = 9.77</td><td>N·z²·p·q ÷ (e²·(N−1) + z²·p·q)</td><td>N = 10, z = 1.96, p = q = 0.5, e = 0.05</td></tr>
       </table>
     </div>
   </div>
-  <div class="src">↓ menor es mejor. Fuente: indicadores con lectura condicionada, sección 3.3.3 de la tesis.</div>
+  <div class="src">Fuente: tabulación del cuestionario y validación, sección 2.2.3 de la tesis; [56] Lawshe, 1975; [57] Cronbach, 1951; [58] Kuder y Richardson, 1937.</div>
 </section>
 
-<!-- ============================================================ A3 INDICADORES EN CONTRA, COMPLEJIDAD -->
+<!-- ============================================================ A HERRAMIENTAS COMPARADAS -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Indicadores con lectura condicionada (2 de 2)</div>
-    <h2 class="t">Los otros dos son de complejidad ciclomática, y dos quedan divididos</h2>
+    <h2 class="t">Herramientas comparadas</h2>
     <div class="rule"></div>
     <div class="body">
       <table class="tb">
-        <tr><th style="width:300px">Indicador ↓</th><th style="width:168px">V2</th><th style="width:176px">V3</th><th>Causa y evidencia</th></tr>
-        <tr><td><b>Ciclomática</b> por millar, frontend y total</td><td>91.49; 100.31</td><td>115.92; 114.53</td><td>SonarQube suma un punto por función: 74.9 funciones por millar contra 53.5.</td></tr>
-        <tr><td><b>WMC</b>, percentil 90 <span class="chip" style="margin:0">dividido</span></td><td>8</td><td>10</td><td>Media, mediana y máximo bajan; el peso viene del número de métodos.</td></tr>
-        <tr><td><b>Acoplamiento aferente</b> por carpeta, mediana <span class="chip" style="margin:0">dividido</span></td><td>2</td><td>4</td><td>303 carpetas contra 113; la media y el percentil 90 bajan.</td></tr>
+        <colgroup><col style="width:300px"><col><col style="width:170px"></colgroup>
+        <thead><tr><th>Herramienta</th><th>Qué entrega</th><th>Decisión</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="3">PHP, por clase</td></tr>
+          <tr><td class="ok">PHPMetrics</td><td class="ok">Acoplamiento, LCOM, índice de mantenibilidad y complejidad por clase</td><td class="ok">Adoptada</td></tr>
+          <tr><td>PHP_Depend</td><td>CBO, WMC, índice y complejidad; sin LCOM</td><td>Descartada</td></tr>
+          <tr><td>PHPMD</td><td>Violaciones de reglas, sin valores por clase</td><td>Descartada</td></tr>
+          <tr class="grp"><td colspan="3">TypeScript, por módulo</td></tr>
+          <tr><td class="ok">dependency-cruiser</td><td class="ok">Acoplamiento e inestabilidad por módulo, ciclos y alias del compilador</td><td class="ok">Adoptada</td></tr>
+          <tr><td>madge</td><td>Grafo visual y ciclos; sin métricas de acoplamiento</td><td>Descartada</td></tr>
+          <tr><td>ESLint import/no-cycle</td><td>Solo ciclos, como violaciones de lint</td><td>Descartada</td></tr>
+        </tbody>
       </table>
     </div>
   </div>
-  <div class="src">↓ menor es mejor. Fuente: indicadores con lectura condicionada, sección 3.3.3 de la tesis.</div>
+  <div class="src">Criterio: cobertura de las métricas del estudio. SonarQube cubre las dos capas y predomina en los estudios revisados.</div>
 </section>
 
-<!-- ============================================================ N-CMP1 LAS 37 COMPARACIONES, 1 DE 4 -->
+<!-- ============================================================ N-HERR HERRAMIENTAS DE MEDICIÓN -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Las 37 comparaciones (1 de 4)</div>
-    <h2 class="t">Modularidad del backend: 6 a favor de V3, 4 de V2 y 1 empate</h2>
+    <h2 class="t">Herramientas y versiones</h2>
     <div class="rule"></div>
-    <div class="body">
-      <table class="tb cp">
-        <tr><th>Indicador</th><th style="width:236px">V2</th><th style="width:236px">V3</th><th style="width:132px">Favorece</th></tr>
-        <tr><td>CBO, media y mediana ↓</td><td>1.38; 0</td><td>1.86; 1</td><td><span class="fv v2">V2</span></td></tr>
-        <tr><td>CBO, percentil 90 y máximo ↓</td><td>4; 13</td><td>4; 13</td><td><span class="fv em">empate</span></td></tr>
-        <tr><td>CBO, clases con cinco vecinos o más ↓</td><td>22 de 253 (8.70 %)</td><td>35 de 435 (8.05 %)</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>LCOM medio ↓</td><td>2.93</td><td>0.66</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>LCOM, clases con dos componentes o más ↓</td><td>165 de 253 (65.22 %)</td><td>18 de 435 (4.14 %)</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Acoplamiento aferente medio, paquete ↓</td><td>2.13 (23)</td><td>4.65 (37)</td><td><span class="fv v2">V2</span></td></tr>
-        <tr><td>Acoplamiento eferente medio, paquete ↓</td><td>2.13 (23)</td><td>4.65 (37)</td><td><span class="fv v2">V2</span></td></tr>
-        <tr><td>Densidad del grafo de paquetes ↓</td><td>0.0968 (49/506)</td><td>0.1291 (172/1,332)</td><td><span class="fv v2">V2</span></td></tr>
-        <tr><td>Ciclos de longitud dos entre paquetes ↓</td><td>1</td><td>0</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Paquetes en componente fuertemente conexa ↓</td><td>2 de 23</td><td>0 de 37</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Ciclos observados sobre esperados, paquete ↓</td><td>0.42 (1/2.37)</td><td>0.00 (0/11.11)</td><td><span class="fv v3">V3</span></td></tr>
+    <div class="body col" style="gap:12px">
+      <table class="tb">
+        <tr><th style="width:364px">Herramienta</th><th style="width:176px">Versión</th><th>Qué mide</th><th style="width:186px">Dónde</th></tr>
+        <tr><td><svg class="bi in" style="fill:#126ED3"><use href="#b-sonarqubeserver"/></svg><b>SonarQube</b> Community Build, con SonarScanner CLI</td><td>26.7.0.124771<br>8.0.1.6346</td><td>Complejidad ciclomática y cognitiva, duplicación, deuda técnica y calificaciones</td><td>V2 y V3, las dos capas</td></tr>
+        <tr><td><svg class="bi in" style="fill:#777BB4"><use href="#b-php"/></svg><b>PHPMetrics</b>, sobre PHP 8.1.34</td><td>2.10.0</td><td>CBO, LCOM, WMC, índice de mantenibilidad y acoplamiento por paquete</td><td>V2, backend</td></tr>
+        <tr><td><svg class="bi in" style="fill:#3178C6"><use href="#b-typescript"/></svg><b>Analizador CK</b> sobre TypeScript, con ts-morph</td><td>27.0.2</td><td>CBO, LCOM, WMC e índice de mantenibilidad, con las definiciones de PHPMetrics</td><td>V3, backend</td></tr>
+        <tr><td><svg class="ic" style="vertical-align:-5px;margin-right:8px;width:28px;height:28px"><use href="#i-link"/></svg><b>dependency-cruiser</b>, con TypeScript 5.9.3</td><td>16.10.4</td><td>Acoplamiento aferente y eferente, inestabilidad y ciclos</td><td>V2, frontend; V3, las dos capas</td></tr>
       </table>
+      <div class="card soft sm" style="padding:8px 16px">Mismas definiciones y versiones en las dos mediciones. El código de V2 permaneció congelado mientras se midió.</div>
     </div>
   </div>
-  <div class="src">↓ menor es mejor. Entre paréntesis, el número de paquetes o el cociente que da la cifra. Fuente: Tabla F1 de la tesis.</div>
-</section>
-
-<!-- ============================================================ N-CMP2 LAS 37 COMPARACIONES, 2 DE 4 -->
-<section class="slide std" data-sec="anx">
-  <div class="main">
-    <div class="kicker">Anexo · Las 37 comparaciones (2 de 4)</div>
-    <h2 class="t">Modularidad del frontend y duplicación: 9 de 10 a favor de V3</h2>
-    <div class="rule"></div>
-    <div class="body">
-      <table class="tb cp">
-        <tr><th>Indicador</th><th style="width:264px">V2</th><th style="width:264px">V3</th><th style="width:132px">Favorece</th></tr>
-        <tr class="grp"><td colspan="4">Modularidad del frontend · 7 comparaciones</td></tr>
-        <tr><td>Acoplamiento eferente medio, módulo ↓</td><td>4.19 (276)</td><td>3.26 (534)</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Aferente por carpeta: media; mediana; p90 ↓</td><td>15.65; 2; 25 (113)</td><td>10.68; 4; 24 (303)</td><td><span class="fv dv">dividida</span></td></tr>
-        <tr><td>Eferente por carpeta: media; mediana; p90 ↓</td><td>33.01; 7; 52 (113)</td><td>13.86; 6; 33 (303)</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Ciclos de longitud dos entre módulos ↓</td><td>2</td><td>0</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Módulos en componente fuertemente conexa ↓</td><td>4 de 276</td><td>0 de 534</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Ciclos observados sobre esperados, módulo ↓</td><td>0.23 (2/8.79)</td><td>0.00 (0/5.33)</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Densidad del grafo de módulos ↓</td><td>0.0152</td><td>0.0061</td><td><span class="fv v3">V3</span></td></tr>
-        <tr class="grp"><td colspan="4">Reusabilidad · 3 comparaciones de duplicación; el CBO ya consta en modularidad</td></tr>
-        <tr><td>Duplicación de líneas, backend ↓</td><td>1.05 % (184/17,452)</td><td>0.98 % (471/47,993)</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Duplicación de líneas, frontend ↓</td><td>19.64 % (4,713/23,999)</td><td>3.72 % (1,567/42,089)</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Duplicación de líneas, total ↓</td><td>11.81 % (4,897/41,451)</td><td>2.26 % (2,038/90,082)</td><td><span class="fv v3">V3</span></td></tr>
-      </table>
-    </div>
-  </div>
-  <div class="src">↓ menor es mejor. Entre paréntesis, las unidades medidas o el cociente. Fuente: Tabla F1 y tabla de reusabilidad, sección 3.3.2 de la tesis.</div>
-</section>
-
-<!-- ============================================================ N-CMP3 LAS 37 COMPARACIONES, 3 DE 4 -->
-<section class="slide std" data-sec="anx">
-  <div class="main">
-    <div class="kicker">Anexo · Las 37 comparaciones (3 de 4)</div>
-    <h2 class="t">Analizabilidad y modificabilidad: 5 a favor de V3, 2 de V2 y 1 dividida</h2>
-    <div class="rule"></div>
-    <div class="body col" style="gap:10px">
-      <table class="tb cp">
-        <tr><th>Indicador</th><th style="width:224px">V2</th><th style="width:224px">V3</th><th style="width:132px">Favorece</th></tr>
-        <tr class="grp"><td colspan="4">Analizabilidad · 7 comparaciones</td></tr>
-        <tr><td>Complejidad cognitiva por millar, backend ↓</td><td>32.26</td><td>27.31</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Complejidad cognitiva por millar, frontend ↓</td><td>23.61</td><td>23.57</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Complejidad cognitiva por millar, total ↓</td><td>26.33</td><td>25.33</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Complejidad ciclomática por millar, backend ↓</td><td>119.57</td><td>112.96</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Complejidad ciclomática por millar, frontend ↓</td><td>91.49</td><td>115.92</td><td><span class="fv v2">V2</span></td></tr>
-        <tr><td>Complejidad ciclomática por millar, total ↓</td><td>100.31</td><td>114.53</td><td><span class="fv v2">V2</span></td></tr>
-        <tr><td>WMC por clase: media; mediana; p90; máximo ↓</td><td>4.60; 3; 8; 65</td><td>3.87; 2; 10; 35</td><td><span class="fv dv">dividida</span></td></tr>
-        <tr class="grp"><td colspan="4">Modificabilidad · 1 comparación; la duplicación total ya consta en reusabilidad</td></tr>
-        <tr><td>WMC, clases con 20 métodos ponderados o más ↓</td><td>6 de 253 (2.37 %)</td><td>9 de 435 (2.07 %)</td><td><span class="fv v3">V3</span></td></tr>
-      </table>
-      <div class="card soft sm" style="padding:8px 16px"><b>Ciclomática del frontend:</b> SonarQube suma un punto por función, 74.9 por millar contra 53.5.</div>
-    </div>
-  </div>
-  <div class="src">↓ menor es mejor. Fuente: tablas de analizabilidad y de modificabilidad, sección 3.3.2, y Tabla F2 de la tesis.</div>
-</section>
-
-<!-- ============================================================ N-CMP4 LAS 37 COMPARACIONES, 4 DE 4 -->
-<section class="slide std" data-sec="anx">
-  <div class="main">
-    <div class="kicker">Anexo · Las 37 comparaciones (4 de 4)</div>
-    <h2 class="t">Testeabilidad y mantenibilidad global: 7 de 8 a favor de V3</h2>
-    <div class="rule"></div>
-    <div class="body col" style="gap:10px">
-      <table class="tb cp">
-        <tr><th>Indicador</th><th style="width:226px">V2</th><th style="width:210px">V3</th><th style="width:180px">Favorece</th></tr>
-        <tr class="grp"><td colspan="4">Testeabilidad · 2 comparaciones; la complejidad ciclomática ya consta en analizabilidad</td></tr>
-        <tr><td>Cobertura de líneas, backend ↑</td><td>sin pruebas</td><td>79.8 %</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Cobertura de líneas, frontend ↑</td><td>sin pruebas</td><td>sin pruebas</td><td><span class="fv sv">sin veredicto</span></td></tr>
-        <tr class="grp"><td colspan="4">Mantenibilidad global · 6 comparaciones</td></tr>
-        <tr><td>Deuda técnica, minutos por millar, backend ↓</td><td>215.22 (2,115)</td><td>24.54 (787)</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Deuda técnica, minutos por millar, frontend ↓</td><td>99.18 (2,126)</td><td>62.50 (2,262)</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Deuda técnica, minutos por millar, total ↓</td><td>135.66 (4,241)</td><td>44.66 (3,049)</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Ratio de deuda técnica, backend; frontend ↓</td><td>0.7 %; 0.3 %</td><td>0.1 %; 0.2 %</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Índice de mantenibilidad medio ↑</td><td>103.75</td><td>109.60</td><td><span class="fv v3">V3</span></td></tr>
-        <tr><td>Índice de mantenibilidad, clases bajo 65 ↓</td><td>48 de 253 (18.97 %)</td><td>6 de 435 (1.38 %)</td><td><span class="fv v3">V3</span></td></tr>
-      </table>
-      <div class="card red sm" style="padding:8px 16px"><b>37 comparaciones:</b> 27 a favor de V3 · 6 de V2 · 2 divididas · 1 empate · 1 sin veredicto</div>
-    </div>
-  </div>
-  <div class="src">↓ menor es mejor; ↑ mayor es mejor. Entre paréntesis, los minutos de deuda. Fuente: tablas de testeabilidad y de mantenibilidad global, sección 3.3.2.</div>
+  <div class="src">Fuente: Tabla E1 de la tesis, herramientas de medición con su versión, y tabla de condiciones de la medición, sección 3.1.1.</div>
 </section>
 
 <!-- ============================================================ A4 ESCALA -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Escala del estudio</div>
-    <h2 class="t">La escala aplica los rangos de referencia de cada métrica</h2>
+    <h2 class="t">Escala del estudio</h2>
     <div class="rule"></div>
     <div class="body col" style="gap:10px">
       <table class="tb">
@@ -1593,62 +1533,10 @@ body.present .ptr.on{opacity:1;transition:none}
   <div class="src">La letra nativa de SonarQube da A a las cuatro bases y no discrimina entre versiones (Tabla F3). Métricas de clase: en rango cuando la media queda dentro del umbral.</div>
 </section>
 
-<!-- ============================================================ N-HERR HERRAMIENTAS DE MEDICIÓN -->
-<section class="slide std" data-sec="anx">
-  <div class="main">
-    <div class="kicker">Anexo · Herramientas de medición</div>
-    <h2 class="t">Las herramientas se fijaron por versión antes de medir</h2>
-    <div class="rule"></div>
-    <div class="body col" style="gap:12px">
-      <table class="tb">
-        <tr><th style="width:364px">Herramienta</th><th style="width:176px">Versión</th><th>Qué mide</th><th style="width:186px">Dónde</th></tr>
-        <tr><td><svg class="bi in" style="fill:#126ED3"><use href="#b-sonarqubeserver"/></svg><b>SonarQube</b> Community Build, con SonarScanner CLI</td><td>26.7.0.124771<br>8.0.1.6346</td><td>Complejidad ciclomática y cognitiva, duplicación, deuda técnica y calificaciones</td><td>V2 y V3, las dos capas</td></tr>
-        <tr><td><svg class="bi in" style="fill:#777BB4"><use href="#b-php"/></svg><b>PHPMetrics</b>, sobre PHP 8.1.34</td><td>2.10.0</td><td>CBO, LCOM, WMC, índice de mantenibilidad y acoplamiento por paquete</td><td>V2, backend</td></tr>
-        <tr><td><svg class="bi in" style="fill:#3178C6"><use href="#b-typescript"/></svg><b>Analizador CK</b> sobre TypeScript, con ts-morph</td><td>27.0.2</td><td>CBO, LCOM, WMC e índice de mantenibilidad, con las definiciones de PHPMetrics</td><td>V3, backend</td></tr>
-        <tr><td><svg class="ic" style="vertical-align:-5px;margin-right:8px;width:28px;height:28px"><use href="#i-link"/></svg><b>dependency-cruiser</b>, con TypeScript 5.9.3</td><td>16.10.4</td><td>Acoplamiento aferente y eferente, inestabilidad y ciclos</td><td>V2, frontend; V3, las dos capas</td></tr>
-      </table>
-      <div class="card soft sm" style="padding:8px 16px">Mismas definiciones y versiones en las dos mediciones. El código de V2 permaneció congelado mientras se midió.</div>
-    </div>
-  </div>
-  <div class="src">Fuente: Tabla E1 de la tesis, herramientas de medición con su versión, y tabla de condiciones de la medición, sección 3.1.1.</div>
-</section>
-
-<!-- ============================================================ N-TAM TAMAÑO Y ALCANCE -->
-<section class="slide std" data-sec="anx">
-  <div class="main">
-    <div class="kicker">Anexo · Tamaño y alcance funcional</div>
-    <h2 class="t">V3 tiene más código porque cubre más alcance funcional</h2>
-    <div class="rule"></div>
-    <div class="body row" style="gap:22px">
-      <div style="width:690px">
-        <table class="tb cp">
-          <tr><th>Indicador de tamaño o alcance</th><th style="width:104px">V2</th><th style="width:104px">V3</th><th style="width:100px">Razón</th></tr>
-          <tr><td>Líneas de código, backend</td><td>9,827</td><td>32,074</td><td><b>3.3</b></td></tr>
-          <tr><td>Líneas de código, frontend</td><td>21,435</td><td>36,190</td><td>1.7</td></tr>
-          <tr><td>Archivos analizados, backend</td><td>278</td><td>540</td><td>1.9</td></tr>
-          <tr><td>Archivos analizados, frontend</td><td>273</td><td>532</td><td>1.9</td></tr>
-          <tr><td>Rutas HTTP de negocio</td><td>88</td><td>220</td><td>2.5</td></tr>
-          <tr><td>Controladores de dominio</td><td>33</td><td>64</td><td>1.9</td></tr>
-          <tr><td>Modelos de datos o entidades</td><td>34</td><td>43</td><td>1.3</td></tr>
-          <tr><td>Roles de usuario</td><td>4</td><td>5</td><td></td></tr>
-          <tr><td>Requisitos atendidos, de veinte</td><td>15</td><td>20</td><td></td></tr>
-        </table>
-      </div>
-      <div class="col f1" style="gap:12px">
-        <div class="card red" style="padding:12px 16px"><div class="lbl">Por qué crece</div><div class="sm" style="margin-top:4px">Cubre los <b>20 requisitos</b>; V2 atendía 15, uno por completo</div></div>
-        <div class="card" style="padding:12px 16px"><div class="lbl">Más código, menos deuda</div><div class="sm" style="margin-top:4px">Backend 3.3 veces mayor, con <b>787 min</b> de deuda técnica contra 2,115</div></div>
-        <div class="card out sm" style="padding:12px 16px">Por eso ninguna cifra se compara en valor absoluto.</div>
-      </div>
-    </div>
-  </div>
-  <div class="src">Fuente: tabla de contexto de tamaño y alcance, sección 3.3.1 de la tesis; [63] Lehman, 1980, leyes de evolución del software.</div>
-</section>
-
 <!-- ============================================================ N-CALC1 CÓMO SE CALCULÓ LA MATRIZ DE METODOLOGÍA -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Cómo se calculó: marco de desarrollo</div>
-    <h2 class="t">XP obtuvo 86.4 por suma ponderada de seis criterios</h2>
+    <h2 class="t">Cálculo de la matriz de XP</h2>
     <div class="rule"></div>
     <div class="body col" style="gap:10px">
       <table class="tb cp">
@@ -1670,80 +1558,53 @@ body.present .ptr.on{opacity:1;transition:none}
   <div class="src">Fuente: matriz de selección del marco de desarrollo, sección 3.2.1 de la tesis; factores de selección de [61] Saleh, 2019.</div>
 </section>
 
-<!-- ============================================================ N-CALC2 CÓMO SE CALCULÓ: INSTRUMENTOS -->
+<!-- ============================================================ A PLANIFICACIÓN POR ITERACIONES -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Cómo se calculó: instrumentos</div>
-    <h2 class="t">Cada cifra de los instrumentos sale de las nueve respuestas</h2>
+    <h2 class="t">Planificación por iteraciones</h2>
     <div class="rule"></div>
-    <div class="body">
-      <table class="tb">
-        <tr><th style="width:262px">Cifra</th><th>Cómo se calcula</th><th style="width:330px">Cuenta</th></tr>
-        <tr><td><b>Media Likert</b>, 4.78</td><td>suma de las respuestas, de 1 a 5, entre 9</td><td>(2·4 + 7·5) ÷ 9 = 43 ÷ 9</td></tr>
-        <tr><td><b>Porcentaje</b>, 88.9 %</td><td>respuestas «Sí» entre 9</td><td>8 ÷ 9; con 7 ÷ 9, 77.8 %</td></tr>
-        <tr><td><b>Juicio de expertos</b>, 4.22</td><td>promedio de tres jueces por criterio, de 1 a 5</td><td>por reactivo y por instrumento</td></tr>
-        <tr><td><b>CVR</b>, 1.00 y 0.33</td><td>(nₑ − N/2) ÷ (N/2), con N = 3 jueces</td><td>3 de 3: 1.5 ÷ 1.5; 2 de 3: 0.5 ÷ 1.5</td></tr>
-        <tr><td><b>Alfa de Cronbach</b>, 0.83</td><td>k/(k−1) · (1 − Σ varianzas de ítem ÷ varianza del total)</td><td>k = 9 ítems Likert</td></tr>
-        <tr><td><b>KR-20</b>, 0.78</td><td>k/(k−1) · (1 − Σ p·q ÷ varianza del total)</td><td>k = 5 ítems dicotómicos</td></tr>
-        <tr><td><b>Muestra</b>, n = 9.77</td><td>N·z²·p·q ÷ (e²·(N−1) + z²·p·q)</td><td>N = 10, z = 1.96, p = q = 0.5, e = 0.05</td></tr>
-      </table>
+    <div class="body col" style="gap:16px;justify-content:center">
+      <svg viewBox="0 0 1136 338" width="1136" height="338">
+        <g stroke="#D9E1EA" stroke-width="1.5"><line x1="486" y1="0" x2="486" y2="310"/><line x1="536" y1="0" x2="536" y2="310"/><line x1="746" y1="0" x2="746" y2="310"/><line x1="966" y1="0" x2="966" y2="310"/><line x1="1135" y1="0" x2="1135" y2="310"/><line x1="486" y1="310" x2="1135" y2="310" stroke="#bbb"/></g>
+        <g class="ax" font-size="20" fill="#5E5E5E" text-anchor="middle"><text x="511" y="332">jul.</text><text x="641" y="332">agosto</text><text x="856" y="332">septiembre</text><text x="1050" y="332">octubre</text></g>
+        <g font-size="24" font-weight="700" fill="#00345E">
+          <text x="0" y="30" style="font-family:Menlo,Consolas,monospace">I0</text><text x="0" y="74" style="font-family:Menlo,Consolas,monospace">I1</text><text x="0" y="118" style="font-family:Menlo,Consolas,monospace">I2</text><text x="0" y="162" style="font-family:Menlo,Consolas,monospace">I3</text><text x="0" y="206" style="font-family:Menlo,Consolas,monospace">I4</text><text x="0" y="250" style="font-family:Menlo,Consolas,monospace">I5</text><text x="0" y="294" style="font-family:Menlo,Consolas,monospace">I6</text>
+        </g>
+        <g font-size="24">
+          <text x="46" y="30">Diseño de la arquitectura por capas</text>
+          <text x="46" y="74">A. Núcleo de configuración dinámica</text>
+          <text x="46" y="118">B. Operación documental, M5 a M7</text>
+          <text x="46" y="162">B. Operación documental, M8 a M10</text>
+          <text x="46" y="206">C. Seguridad y trazabilidad</text>
+          <text x="46" y="250">D. Integración con servicios externos</text>
+          <text x="46" y="294">Refactorización por métricas y evaluación</text>
+        </g>
+        <rect x="488" y="8" width="46" height="30" rx="3" fill="#6C93B8"/>
+        <rect x="538" y="52" width="146" height="30" rx="3" fill="#00345E"/>
+        <rect x="688" y="96" width="146" height="30" rx="3" fill="#00345E"/>
+        <rect x="838" y="140" width="96" height="30" rx="3" fill="#00345E"/>
+        <rect x="938" y="184" width="96" height="30" rx="3" fill="#00345E"/>
+        <rect x="1038" y="228" width="46" height="30" rx="3" fill="#00345E"/>
+        <rect x="1088" y="272" width="46" height="30" rx="3" fill="#6C93B8"/>
+        <g font-size="24" fill="#1E1E1E">
+          <text x="544" y="31">27 al 31 de julio</text>
+          <text x="694" y="75">3 al 21 de agosto</text>
+          <text x="844" y="119">24 ago. al 11 sep.</text>
+          <text x="944" y="163">14 al 25 sep.</text>
+          <text x="930" y="207" text-anchor="end">28 sep. al 9 oct.</text>
+          <text x="1030" y="251" text-anchor="end">12 al 16 de octubre</text>
+          <text x="1080" y="295" text-anchor="end">19 al 23 de octubre</text>
+        </g>
+      </svg>
+      <div class="card soft sm" style="padding:10px 18px">Cada iteración cerró con <b>90 % o más</b> de los requisitos de su bloque, validados por la Secretaría de Facultad.</div>
     </div>
   </div>
-  <div class="src">Fuente: tabulación del cuestionario y validación, sección 2.2.3 de la tesis; [56] Lawshe, 1975; [57] Cronbach, 1951; [58] Kuder y Richardson, 1937.</div>
-</section>
-
-<!-- ============================================================ N-CALC3 CÓMO SE CALCULÓ: MÉTRICAS -->
-<section class="slide std" data-sec="anx">
-  <div class="main">
-    <div class="kicker">Anexo · Cómo se calculó: métricas</div>
-    <h2 class="t">Cada cifra de la evaluación es un cociente que se puede rehacer</h2>
-    <div class="rule"></div>
-    <div class="body">
-      <table class="tb">
-        <tr><th style="width:310px">Cifra</th><th>Cómo se calcula</th><th style="width:356px">Cuenta, V2 y V3</th></tr>
-        <tr><td><b>Clases cohesionadas</b><br>34.78 % → 95.86 %</td><td>clases con un solo componente de LCOM entre el total de clases</td><td>88 ÷ 253<br>417 ÷ 435</td></tr>
-        <tr><td><b>Duplicación</b><br>11.81 % → 2.26 %</td><td>líneas duplicadas entre líneas físicas</td><td>4,897 ÷ 41,451<br>2,038 ÷ 90,082</td></tr>
-        <tr><td><b>Deuda por millar</b><br>135.66 → 44.66</td><td>minutos de deuda entre millares de líneas de código; «3.0 veces» es 135.66 ÷ 44.66</td><td>4,241 ÷ 31.262<br>3,049 ÷ 68.264</td></tr>
-        <tr><td><b>Ciclos esperados</b><br>2.37 y 11.11</td><td>pares de paquetes por la densidad del grafo al cuadrado</td><td>253 × 0.0968²<br>666 × 0.1291²</td></tr>
-        <tr><td><b>Requisitos de V2</b><br>75 % y 40 %</td><td>atendidos entre veinte; con cada parcial contado como medio</td><td>15 ÷ 20<br>(1 + 14 × 0.5) ÷ 20</td></tr>
-      </table>
-    </div>
-  </div>
-  <div class="src">Fuente: tablas de la sección 3.3 y Anexo F de la tesis. Las cuentas usan los conteos que publica cada tabla.</div>
-</section>
-
-<!-- ============================================================ N-ISO ALCANCE DE LA EVALUACIÓN -->
-<section class="slide std" data-sec="anx">
-  <div class="main">
-    <div class="kicker">Anexo · Alcance de la evaluación</div>
-    <h2 class="t">La mantenibilidad se evaluó en sus cinco <span style="white-space:nowrap">sub-características</span></h2>
-    <div class="rule"></div>
-    <div class="body row" style="gap:16px;align-items:flex-start">
-      <div class="card topline" style="width:730px;padding:14px 18px">
-        <div class="lbl" style="color:var(--g)">Mantenibilidad · análisis estático con ocho métricas</div>
-        <table class="tb" style="margin-top:8px">
-          <tr><td style="width:204px"><b>Modularidad</b></td><td>acoplamiento, cohesión y ciclos</td></tr>
-          <tr><td><b>Reusabilidad</b></td><td>duplicación de líneas y CBO</td></tr>
-          <tr><td><b>Analizabilidad</b></td><td>complejidad cognitiva y ciclomática, y WMC</td></tr>
-          <tr><td><b>Modificabilidad</b></td><td>duplicación de líneas y WMC</td></tr>
-          <tr><td><b>Testeabilidad</b></td><td>complejidad ciclomática y cobertura de líneas</td></tr>
-          <tr><td><b>Global</b></td><td>deuda técnica e índice de mantenibilidad</td></tr>
-        </table>
-      </div>
-      <div class="col f1" style="gap:12px">
-        <div class="card soft" style="padding:12px 16px"><div class="lbl" style="color:var(--g)">Adecuación funcional</div><div class="sm" style="margin-top:4px">Completitud, con la matriz de trazabilidad de los 20 requisitos</div></div>
-        <div class="card out" style="padding:12px 16px"><div class="lbl">Requisitos de diseño</div><div class="sm" style="margin-top:4px">Seguridad, fiabilidad, eficiencia de desempeño, compatibilidad, capacidad de interacción y flexibilidad: RNF-06 a RNF-13</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="src">Fuente: [47] ISO/IEC 25010:2023; tabla de cobertura de la norma, sección 3.3 de la tesis. Los objetivos delimitan la evaluación.</div>
 </section>
 
 <!-- ============================================================ A6 TECNOLOGÍAS, BACKEND -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Selección de tecnologías (1 de 2)</div>
-    <h2 class="t">Backend: solo NestJS prescribe una unidad de modularidad</h2>
+    <h2 class="t">Tecnologías del backend</h2>
     <div class="rule"></div>
     <div class="body col" style="gap:10px">
       <div class="sm">Tres criterios en cada capa: <b>soporte a la separación en módulos</b>, el de mayor peso porque es la variable independiente; continuidad; y adopción.</div>
@@ -1763,8 +1624,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ A6B TECNOLOGÍAS, FRONTEND Y BASE DE DATOS -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Selección de tecnologías (2 de 2)</div>
-    <h2 class="t">Next.js conserva React, y PostgreSQL es además el más usado</h2>
+    <h2 class="t">Tecnologías del frontend y la base de datos</h2>
     <div class="rule"></div>
     <div class="body col" style="gap:10px">
       <table class="tb" style="table-layout:fixed">
@@ -1784,11 +1644,114 @@ body.present .ptr.on{opacity:1;transition:none}
   <div class="src">Fuente: comparaciones de la sección 3.2.2 de la tesis. Un segmento dinámico resuelve desde datos el módulo y el submódulo. Uso: [62] Stack Overflow, 2025.</div>
 </section>
 
+<!-- ============================================================ A11 REQUISITOS A Y C -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Requisitos funcionales, bloques A y C</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:28px">
+      <div class="f1 rf">
+        <div class="grp">A · Núcleo de configuración dinámica</div>
+        <div><b>RF-01</b>Módulos y submódulos definidos en datos</div>
+        <div><b>RF-02</b>Registro de carrera en cascada</div>
+        <div><b>RF-03</b>Procesos por módulo, con carpeta propia</div>
+        <div><b>RF-04</b>Plantillas centralizadas y su migración</div>
+        <div><b>RF-20</b>Reportes con filtros, gráficos y Excel</div>
+      </div>
+      <div class="f1 rf">
+        <div class="grp">C · Seguridad y trazabilidad</div>
+        <div><b>RF-13</b>Autenticación y recuperación de contraseña</div>
+        <div><b>RF-14</b>Acceso por usuario, módulo, submódulo y carrera</div>
+        <div><b>RF-15</b>Auditoría de inserciones, cambios y borrados</div>
+        <div><b>RF-16</b>Notificación del resultado de la generación</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Evidencia por requisito en la matriz de trazabilidad (Tabla D1); veredicto del antecedente en la Tabla D2.</div>
+</section>
+
+<!-- ============================================================ A12 REQUISITOS B Y D -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Requisitos funcionales, bloques B y D</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:28px">
+      <div class="rf" style="width:610px">
+        <div class="grp">B · Operación documental</div>
+        <div><b>RF-05</b>Generar, regenerar y reintentar documentos</div>
+        <div><b>RF-06</b>Numeración secuencial con reserva y reinicio anual</div>
+        <div><b>RF-07</b>Consejos: miembros, asistencia y generación</div>
+        <div><b>RF-08</b>Actas de grado: tribunal, calificaciones y estados</div>
+        <div><b>RF-09</b>Carga en lote de estudiantes, funcionarios y actas</div>
+        <div><b>RF-10</b>Funcionarios, cargos, carreras y aulas</div>
+        <div><b>RF-11</b>Certificaciones y procedimientos por correo</div>
+        <div><b>RF-12</b>Búsqueda sin tildes ni orden de nombres</div>
+      </div>
+      <div class="f1 rf">
+        <div class="grp">D · Integración con servicios externos</div>
+        <div><b>RF-17</b>Archivos en la nube por módulo, submódulo y año</div>
+        <div><b>RF-18</b>Generación y vista previa en la nube; PDF</div>
+        <div><b>RF-19</b>Correo con adjuntos desde la cuenta institucional</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Evidencia por requisito en la matriz de trazabilidad (Tabla D1); veredicto del antecedente en la Tabla D2.</div>
+</section>
+
+<!-- ============================================================ A13 CASOS DE USO -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Casos de uso</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:20px">
+      <div style="width:730px">
+        <table class="tb" style="line-height:1.15">
+          <tr><th style="width:96px">Código</th><th>Caso de uso</th><th style="width:246px">Actor</th></tr>
+          <tr><td style="padding:4px 10px">CU-01</td><td style="padding:4px 10px">Registrar carrera</td><td style="padding:4px 10px">Administrador</td></tr>
+          <tr><td style="padding:4px 10px">CU-02</td><td style="padding:4px 10px">Conceder acceso</td><td style="padding:4px 10px">Administrador</td></tr>
+          <tr><td style="padding:4px 10px">CU-03</td><td style="padding:4px 10px">Iniciar nuevo año académico</td><td style="padding:4px 10px">Administrador</td></tr>
+          <tr><td style="padding:4px 10px">CU-04</td><td style="padding:4px 10px">Gestionar procesos y plantillas</td><td style="padding:4px 10px">Secretaria de carrera</td></tr>
+          <tr><td style="padding:4px 10px">CU-05</td><td style="padding:4px 10px">Generar documento</td><td style="padding:4px 10px">Secretaria de carrera</td></tr>
+          <tr><td style="padding:4px 10px">CU-06</td><td style="padding:4px 10px">Convocar consejo</td><td style="padding:4px 10px">Secretaria de carrera</td></tr>
+          <tr><td style="padding:4px 10px">CU-07</td><td style="padding:4px 10px">Registrar acta de grado</td><td style="padding:4px 10px">Secretaria de carrera</td></tr>
+          <tr><td style="padding:4px 10px">CU-08</td><td style="padding:4px 10px">Cargar actas de grado en lote</td><td style="padding:4px 10px">Administrador</td></tr>
+          <tr><td style="padding:4px 10px">CU-09</td><td style="padding:4px 10px">Cerrar actas de grado en lote</td><td style="padding:4px 10px">Administrador</td></tr>
+          <tr><td style="padding:4px 10px">CU-10</td><td style="padding:4px 10px">Generar y enviar certificación</td><td style="padding:4px 10px">Secretaria de facultad</td></tr>
+          <tr><td style="padding:4px 10px">CU-11</td><td style="padding:4px 10px">Enviar procedimiento</td><td style="padding:4px 10px">Secretaria de facultad</td></tr>
+        </table>
+      </div>
+      <div class="col f1" style="gap:12px">
+        <div class="card red" style="padding:14px 16px"><div class="lbl">Tres actores, cinco roles</div><div class="sm" style="margin-top:6px"><b>Administrador:</b> roles administrador y administrador temporal</div></div>
+        <div class="card sm" style="padding:14px 16px"><b>Secretarias de carrera y de facultad:</b> rol escritor, con distintos submódulos</div>
+        <div class="card out nt" style="padding:14px 16px">El administrador hereda los casos de la secretaria de carrera.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ A14 MODELO RELACIONAL -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Base de datos</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:24px;align-items:center">
+      <div><img src="img/bd_configuracion_dinamica.png" alt="Modelo relacional parcial de la configuración dinámica" style="height:462px;display:block;border:1.5px solid var(--line);border-radius:8px"></div>
+      <div class="col f1" style="gap:10px">
+        <div class="card" style="padding:8px 14px"><div class="mono g">modules</div><div class="sm">código, nombre y carpeta del módulo</div></div>
+        <div class="card" style="padding:8px 14px"><div class="mono g">submodules_modules</div><div class="sm">par de módulo y submódulo, con su carpeta</div></div>
+        <div class="card" style="padding:8px 14px"><div class="mono g">careers</div><div class="sm">carrera con su módulo propio</div></div>
+        <div class="card" style="padding:8px 14px"><div class="mono g">year_module</div><div class="sm">año académico del módulo</div></div>
+        <div class="card" style="padding:8px 14px"><div class="mono g">submodule_year_module</div><div class="sm">carpeta por año</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">El modelo completo se presenta en cinco vistas parciales, sección 3.2.7 de la tesis.</div>
+</section>
+
 <!-- ============================================================ A8 NUMERACIÓN -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Numeración secuencial</div>
-    <h2 class="t">Un número puede estar reservado, usado o encolado</h2>
+    <h2 class="t">Estados de la numeración</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:20px;align-items:center">
       <div style="width:730px">
@@ -1830,8 +1793,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ A9 GENERACIÓN DE DOCUMENTO -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Generación de un documento</div>
-    <h2 class="t">El documento se registra al instante y se genera en cola</h2>
+    <h2 class="t">Flujo de generación de un documento</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:0;align-items:stretch">
       <div class="card out f1 col" style="gap:12px;border-top:5px solid var(--g);padding:14px 18px">
@@ -1857,8 +1819,7 @@ body.present .ptr.on{opacity:1;transition:none}
 <!-- ============================================================ A10 INFRAESTRUCTURA -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Infraestructura y respaldo</div>
-    <h2 class="t">Cuatro contenedores en la máquina virtual de la facultad</h2>
+    <h2 class="t">Infraestructura y respaldo</h2>
     <div class="rule"></div>
     <div class="body row" style="gap:16px;align-items:flex-start">
       <div class="f1" style="border:2px solid var(--g);border-radius:12px;padding:12px 14px">
@@ -1885,112 +1846,214 @@ body.present .ptr.on{opacity:1;transition:none}
   </div>
 </section>
 
-<!-- ============================================================ A11 REQUISITOS A Y C -->
+<!-- ============================================================ N-TAM TAMAÑO Y ALCANCE -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Requisitos funcionales (1 de 2)</div>
-    <h2 class="t">Bloques A y C: nueve requisitos, todos cumplidos en V3</h2>
+    <h2 class="t">Tamaño y alcance funcional</h2>
     <div class="rule"></div>
-    <div class="body row" style="gap:28px">
-      <div class="f1 rf">
-        <div class="grp">A · Núcleo de configuración dinámica</div>
-        <div><b>RF-01</b>Módulos y submódulos definidos en datos</div>
-        <div><b>RF-02</b>Registro de carrera en cascada</div>
-        <div><b>RF-03</b>Procesos por módulo, con carpeta propia</div>
-        <div><b>RF-04</b>Plantillas centralizadas y su migración</div>
-        <div><b>RF-20</b>Reportes con filtros, gráficos y Excel</div>
-      </div>
-      <div class="f1 rf">
-        <div class="grp">C · Seguridad y trazabilidad</div>
-        <div><b>RF-13</b>Autenticación y recuperación de contraseña</div>
-        <div><b>RF-14</b>Acceso por usuario, módulo, submódulo y carrera</div>
-        <div><b>RF-15</b>Auditoría de inserciones, cambios y borrados</div>
-        <div><b>RF-16</b>Notificación del resultado de la generación</div>
-      </div>
-    </div>
-  </div>
-  <div class="src">Evidencia por requisito en la matriz de trazabilidad (Tabla D1); veredicto del antecedente en la Tabla D2.</div>
-</section>
-
-<!-- ============================================================ A12 REQUISITOS B Y D -->
-<section class="slide std" data-sec="anx">
-  <div class="main">
-    <div class="kicker">Anexo · Requisitos funcionales (2 de 2)</div>
-    <h2 class="t">Bloques B y D: once requisitos, todos cumplidos en V3</h2>
-    <div class="rule"></div>
-    <div class="body row" style="gap:28px">
-      <div class="rf" style="width:610px">
-        <div class="grp">B · Operación documental</div>
-        <div><b>RF-05</b>Generar, regenerar y reintentar documentos</div>
-        <div><b>RF-06</b>Numeración secuencial con reserva y reinicio anual</div>
-        <div><b>RF-07</b>Consejos: miembros, asistencia y generación</div>
-        <div><b>RF-08</b>Actas de grado: tribunal, calificaciones y estados</div>
-        <div><b>RF-09</b>Carga en lote de estudiantes, funcionarios y actas</div>
-        <div><b>RF-10</b>Funcionarios, cargos, carreras y aulas</div>
-        <div><b>RF-11</b>Certificaciones y procedimientos por correo</div>
-        <div><b>RF-12</b>Búsqueda sin tildes ni orden de nombres</div>
-      </div>
-      <div class="f1 rf">
-        <div class="grp">D · Integración con servicios externos</div>
-        <div><b>RF-17</b>Archivos en la nube por módulo, submódulo y año</div>
-        <div><b>RF-18</b>Generación y vista previa en la nube; PDF</div>
-        <div><b>RF-19</b>Correo con adjuntos desde la cuenta institucional</div>
-      </div>
-    </div>
-  </div>
-  <div class="src">Evidencia por requisito en la matriz de trazabilidad (Tabla D1); veredicto del antecedente en la Tabla D2.</div>
-</section>
-
-<!-- ============================================================ A13 CASOS DE USO -->
-<section class="slide std" data-sec="anx">
-  <div class="main">
-    <div class="kicker">Anexo · Casos de uso</div>
-    <h2 class="t">Once casos de uso principales sobre tres actores</h2>
-    <div class="rule"></div>
-    <div class="body row" style="gap:20px">
-      <div style="width:730px">
-        <table class="tb" style="line-height:1.15">
-          <tr><th style="width:96px">Código</th><th>Caso de uso</th><th style="width:246px">Actor</th></tr>
-          <tr><td style="padding:4px 10px">CU-01</td><td style="padding:4px 10px">Registrar carrera</td><td style="padding:4px 10px">Administrador</td></tr>
-          <tr><td style="padding:4px 10px">CU-02</td><td style="padding:4px 10px">Conceder acceso</td><td style="padding:4px 10px">Administrador</td></tr>
-          <tr><td style="padding:4px 10px">CU-03</td><td style="padding:4px 10px">Iniciar nuevo año académico</td><td style="padding:4px 10px">Administrador</td></tr>
-          <tr><td style="padding:4px 10px">CU-04</td><td style="padding:4px 10px">Gestionar procesos y plantillas</td><td style="padding:4px 10px">Secretaria de carrera</td></tr>
-          <tr><td style="padding:4px 10px">CU-05</td><td style="padding:4px 10px">Generar documento</td><td style="padding:4px 10px">Secretaria de carrera</td></tr>
-          <tr><td style="padding:4px 10px">CU-06</td><td style="padding:4px 10px">Convocar consejo</td><td style="padding:4px 10px">Secretaria de carrera</td></tr>
-          <tr><td style="padding:4px 10px">CU-07</td><td style="padding:4px 10px">Registrar acta de grado</td><td style="padding:4px 10px">Secretaria de carrera</td></tr>
-          <tr><td style="padding:4px 10px">CU-08</td><td style="padding:4px 10px">Cargar actas de grado en lote</td><td style="padding:4px 10px">Administrador</td></tr>
-          <tr><td style="padding:4px 10px">CU-09</td><td style="padding:4px 10px">Cerrar actas de grado en lote</td><td style="padding:4px 10px">Administrador</td></tr>
-          <tr><td style="padding:4px 10px">CU-10</td><td style="padding:4px 10px">Generar y enviar certificación</td><td style="padding:4px 10px">Secretaria de facultad</td></tr>
-          <tr><td style="padding:4px 10px">CU-11</td><td style="padding:4px 10px">Enviar procedimiento</td><td style="padding:4px 10px">Secretaria de facultad</td></tr>
+    <div class="body row" style="gap:22px">
+      <div style="width:690px">
+        <table class="tb cp">
+          <tr><th>Indicador de tamaño o alcance</th><th style="width:104px">V2</th><th style="width:104px">V3</th><th style="width:100px">Razón</th></tr>
+          <tr><td>Líneas de código, backend</td><td>9,827</td><td>32,074</td><td><b>3.3</b></td></tr>
+          <tr><td>Líneas de código, frontend</td><td>21,435</td><td>36,190</td><td>1.7</td></tr>
+          <tr><td>Archivos analizados, backend</td><td>278</td><td>540</td><td>1.9</td></tr>
+          <tr><td>Archivos analizados, frontend</td><td>273</td><td>532</td><td>1.9</td></tr>
+          <tr><td>Rutas HTTP de negocio</td><td>88</td><td>220</td><td>2.5</td></tr>
+          <tr><td>Controladores de dominio</td><td>33</td><td>64</td><td>1.9</td></tr>
+          <tr><td>Modelos de datos o entidades</td><td>34</td><td>43</td><td>1.3</td></tr>
+          <tr><td>Roles de usuario</td><td>4</td><td>5</td><td></td></tr>
+          <tr><td>Requisitos atendidos, de veinte</td><td>15</td><td>20</td><td></td></tr>
         </table>
       </div>
       <div class="col f1" style="gap:12px">
-        <div class="card red" style="padding:14px 16px"><div class="lbl">Tres actores, cinco roles</div><div class="sm" style="margin-top:6px"><b>Administrador:</b> roles administrador y administrador temporal</div></div>
-        <div class="card sm" style="padding:14px 16px"><b>Secretarias de carrera y de facultad:</b> rol escritor, con distintos submódulos</div>
-        <div class="card out nt" style="padding:14px 16px">El administrador hereda los casos de la secretaria de carrera.</div>
+        <div class="card red" style="padding:12px 16px"><div class="lbl">Por qué crece</div><div class="sm" style="margin-top:4px">Cubre los <b>20 requisitos</b>; V2 atendía 15, uno por completo</div></div>
+        <div class="card" style="padding:12px 16px"><div class="lbl">Más código, menos deuda</div><div class="sm" style="margin-top:4px">Backend 3.3 veces mayor, con <b>787 min</b> de deuda técnica contra 2,115</div></div>
+        <div class="card out sm" style="padding:12px 16px">Por eso ninguna cifra se compara en valor absoluto.</div>
       </div>
     </div>
   </div>
+  <div class="src">Fuente: tabla de contexto de tamaño y alcance, sección 3.3.1 de la tesis; [63] Lehman, 1980, leyes de evolución del software.</div>
 </section>
 
-<!-- ============================================================ A14 MODELO RELACIONAL -->
+<!-- ============================================================ N-CALC3 CÓMO SE CALCULÓ: MÉTRICAS -->
 <section class="slide std" data-sec="anx">
   <div class="main">
-    <div class="kicker">Anexo · Base de datos</div>
-    <h2 class="t">La estructura de módulos se guarda en datos, no en código</h2>
+    <h2 class="t">Cálculo de las métricas</h2>
     <div class="rule"></div>
-    <div class="body row" style="gap:24px;align-items:center">
-      <div><img src="img/bd_configuracion_dinamica.png" alt="Modelo relacional parcial de la configuración dinámica" style="height:462px;display:block;border:1.5px solid var(--line);border-radius:8px"></div>
-      <div class="col f1" style="gap:10px">
-        <div class="card" style="padding:8px 14px"><div class="mono g">modules</div><div class="sm">código, nombre y carpeta del módulo</div></div>
-        <div class="card" style="padding:8px 14px"><div class="mono g">submodules_modules</div><div class="sm">par de módulo y submódulo, con su carpeta</div></div>
-        <div class="card" style="padding:8px 14px"><div class="mono g">careers</div><div class="sm">carrera con su módulo propio</div></div>
-        <div class="card" style="padding:8px 14px"><div class="mono g">year_module</div><div class="sm">año académico del módulo</div></div>
-        <div class="card" style="padding:8px 14px"><div class="mono g">submodule_year_module</div><div class="sm">carpeta por año</div></div>
+    <div class="body">
+      <table class="tb">
+        <tr><th style="width:310px">Cifra</th><th>Cómo se calcula</th><th style="width:356px">Cuenta, V2 y V3</th></tr>
+        <tr><td><b>Clases cohesionadas</b><br>34.78 % → 95.86 %</td><td>clases con un solo componente de LCOM entre el total de clases</td><td>88 ÷ 253<br>417 ÷ 435</td></tr>
+        <tr><td><b>Duplicación</b><br>11.81 % → 2.26 %</td><td>líneas duplicadas entre líneas físicas</td><td>4,897 ÷ 41,451<br>2,038 ÷ 90,082</td></tr>
+        <tr><td><b>Deuda por millar</b><br>135.66 → 44.66</td><td>minutos de deuda entre millares de líneas de código; «3.0 veces» es 135.66 ÷ 44.66</td><td>4,241 ÷ 31.262<br>3,049 ÷ 68.264</td></tr>
+        <tr><td><b>Ciclos esperados</b><br>2.37 y 11.11</td><td>pares de paquetes por la densidad del grafo al cuadrado</td><td>253 × 0.0968²<br>666 × 0.1291²</td></tr>
+        <tr><td><b>Requisitos de V2</b><br>75 % y 40 %</td><td>atendidos entre veinte; con cada parcial contado como medio</td><td>15 ÷ 20<br>(1 + 14 × 0.5) ÷ 20</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src">Fuente: tablas de la sección 3.3 y Anexo F de la tesis. Las cuentas usan los conteos que publica cada tabla.</div>
+</section>
+
+<!-- ============================================================ N-ISO ALCANCE DE LA EVALUACIÓN -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Alcance de la evaluación</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:16px;align-items:flex-start">
+      <div class="card topline" style="width:730px;padding:14px 18px">
+        <div class="lbl" style="color:var(--g)">Mantenibilidad · análisis estático con ocho métricas</div>
+        <table class="tb" style="margin-top:8px">
+          <tr><td style="width:204px"><b>Modularidad</b></td><td>acoplamiento, cohesión y ciclos</td></tr>
+          <tr><td><b>Reusabilidad</b></td><td>duplicación de líneas y CBO</td></tr>
+          <tr><td><b>Analizabilidad</b></td><td>complejidad cognitiva y ciclomática, y WMC</td></tr>
+          <tr><td><b>Modificabilidad</b></td><td>duplicación de líneas y WMC</td></tr>
+          <tr><td><b>Testeabilidad</b></td><td>complejidad ciclomática y cobertura de líneas</td></tr>
+          <tr><td><b>Global</b></td><td>deuda técnica e índice de mantenibilidad</td></tr>
+        </table>
+      </div>
+      <div class="col f1" style="gap:12px">
+        <div class="card soft" style="padding:12px 16px"><div class="lbl" style="color:var(--g)">Adecuación funcional</div><div class="sm" style="margin-top:4px">Completitud, con la matriz de trazabilidad de los 20 requisitos</div></div>
+        <div class="card out" style="padding:12px 16px"><div class="lbl">Requisitos de diseño</div><div class="sm" style="margin-top:4px">Seguridad, fiabilidad, eficiencia de desempeño, compatibilidad, capacidad de interacción y flexibilidad: RNF-06 a RNF-13</div></div>
       </div>
     </div>
   </div>
-  <div class="src">El modelo completo se presenta en cinco vistas parciales, sección 3.2.7 de la tesis.</div>
+  <div class="src">Fuente: [47] ISO/IEC 25010:2023; tabla de cobertura de la norma, sección 3.3 de la tesis. Los objetivos delimitan la evaluación.</div>
+</section>
+
+<!-- ============================================================ A2 INDICADORES EN CONTRA, ACOPLAMIENTO -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Indicadores a favor de V2</h2>
+    <div class="rule"></div>
+    <div class="body">
+      <table class="tb">
+        <tr><th style="width:268px">Indicador ↓</th><th style="width:116px">V2</th><th style="width:116px">V3</th><th>Causa y evidencia</th></tr>
+        <tr><td><b>CBO</b>, media y mediana</td><td>1.38; 0</td><td>1.86; 1</td><td>Cada dependencia inyectada y cada objeto de transferencia cuenta como vecino. Sobre el umbral hay menos clases: 8.05 % contra 8.70 %.</td></tr>
+        <tr><td><b>Acoplamiento medio</b> por paquete</td><td>2.13</td><td>4.65</td><td>129 de 172 aristas existen por construcción y apuntan a paquetes estables, sin ciclos.</td></tr>
+        <tr><td><b>Densidad</b> del grafo de paquetes</td><td>0.0968</td><td>0.1291</td><td>La unidad no es la misma. Con carpeta de primer nivel en las dos versiones se invierte: 0.1471 contra 0.1291.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src">↓ menor es mejor. Fuente: indicadores con lectura condicionada, sección 3.3.3 de la tesis.</div>
+</section>
+
+<!-- ============================================================ A3 INDICADORES EN CONTRA, COMPLEJIDAD -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Ciclomática e indicadores divididos</h2>
+    <div class="rule"></div>
+    <div class="body">
+      <table class="tb">
+        <tr><th style="width:300px">Indicador ↓</th><th style="width:168px">V2</th><th style="width:176px">V3</th><th>Causa y evidencia</th></tr>
+        <tr><td><b>Ciclomática</b> por millar, frontend y total</td><td>91.49; 100.31</td><td>115.92; 114.53</td><td>SonarQube suma un punto por función: 74.9 funciones por millar contra 53.5.</td></tr>
+        <tr><td><b>WMC</b>, percentil 90 <span class="chip" style="margin:0">dividido</span></td><td>8</td><td>10</td><td>Media, mediana y máximo bajan; el peso viene del número de métodos.</td></tr>
+        <tr><td><b>Acoplamiento aferente</b> por carpeta, mediana <span class="chip" style="margin:0">dividido</span></td><td>2</td><td>4</td><td>303 carpetas contra 113; la media y el percentil 90 bajan.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src">↓ menor es mejor. Fuente: indicadores con lectura condicionada, sección 3.3.3 de la tesis.</div>
+</section>
+
+<!-- ============================================================ N-CMP1 LAS 37 COMPARACIONES, 1 DE 4 -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Comparaciones: modularidad del backend</h2>
+    <div class="rule"></div>
+    <div class="body">
+      <table class="tb cp">
+        <tr><th>Indicador</th><th style="width:236px">V2</th><th style="width:236px">V3</th><th style="width:132px">Favorece</th></tr>
+        <tr><td>CBO, media y mediana ↓</td><td>1.38; 0</td><td>1.86; 1</td><td><span class="fv v2">V2</span></td></tr>
+        <tr><td>CBO, percentil 90 y máximo ↓</td><td>4; 13</td><td>4; 13</td><td><span class="fv em">empate</span></td></tr>
+        <tr><td>CBO, clases con cinco vecinos o más ↓</td><td>22 de 253 (8.70 %)</td><td>35 de 435 (8.05 %)</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>LCOM medio ↓</td><td>2.93</td><td>0.66</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>LCOM, clases con dos componentes o más ↓</td><td>165 de 253 (65.22 %)</td><td>18 de 435 (4.14 %)</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Acoplamiento aferente medio, paquete ↓</td><td>2.13 (23)</td><td>4.65 (37)</td><td><span class="fv v2">V2</span></td></tr>
+        <tr><td>Acoplamiento eferente medio, paquete ↓</td><td>2.13 (23)</td><td>4.65 (37)</td><td><span class="fv v2">V2</span></td></tr>
+        <tr><td>Densidad del grafo de paquetes ↓</td><td>0.0968 (49/506)</td><td>0.1291 (172/1,332)</td><td><span class="fv v2">V2</span></td></tr>
+        <tr><td>Ciclos de longitud dos entre paquetes ↓</td><td>1</td><td>0</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Paquetes en componente fuertemente conexa ↓</td><td>2 de 23</td><td>0 de 37</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Ciclos observados sobre esperados, paquete ↓</td><td>0.42 (1/2.37)</td><td>0.00 (0/11.11)</td><td><span class="fv v3">V3</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src">↓ menor es mejor. Entre paréntesis, el número de paquetes o el cociente que da la cifra. Fuente: Tabla F1 de la tesis.</div>
+</section>
+
+<!-- ============================================================ N-CMP2 LAS 37 COMPARACIONES, 2 DE 4 -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Comparaciones: modularidad del frontend y duplicación</h2>
+    <div class="rule"></div>
+    <div class="body">
+      <table class="tb cp">
+        <tr><th>Indicador</th><th style="width:264px">V2</th><th style="width:264px">V3</th><th style="width:132px">Favorece</th></tr>
+        <tr class="grp"><td colspan="4">Modularidad del frontend · 7 comparaciones</td></tr>
+        <tr><td>Acoplamiento eferente medio, módulo ↓</td><td>4.19 (276)</td><td>3.26 (534)</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Aferente por carpeta: media; mediana; p90 ↓</td><td>15.65; 2; 25 (113)</td><td>10.68; 4; 24 (303)</td><td><span class="fv dv">dividida</span></td></tr>
+        <tr><td>Eferente por carpeta: media; mediana; p90 ↓</td><td>33.01; 7; 52 (113)</td><td>13.86; 6; 33 (303)</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Ciclos de longitud dos entre módulos ↓</td><td>2</td><td>0</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Módulos en componente fuertemente conexa ↓</td><td>4 de 276</td><td>0 de 534</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Ciclos observados sobre esperados, módulo ↓</td><td>0.23 (2/8.79)</td><td>0.00 (0/5.33)</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Densidad del grafo de módulos ↓</td><td>0.0152</td><td>0.0061</td><td><span class="fv v3">V3</span></td></tr>
+        <tr class="grp"><td colspan="4">Reusabilidad · 3 comparaciones de duplicación; el CBO ya consta en modularidad</td></tr>
+        <tr><td>Duplicación de líneas, backend ↓</td><td>1.05 % (184/17,452)</td><td>0.98 % (471/47,993)</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Duplicación de líneas, frontend ↓</td><td>19.64 % (4,713/23,999)</td><td>3.72 % (1,567/42,089)</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Duplicación de líneas, total ↓</td><td>11.81 % (4,897/41,451)</td><td>2.26 % (2,038/90,082)</td><td><span class="fv v3">V3</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src">↓ menor es mejor. Entre paréntesis, las unidades medidas o el cociente. Fuente: Tabla F1 y tabla de reusabilidad, sección 3.3.2 de la tesis.</div>
+</section>
+
+<!-- ============================================================ N-CMP3 LAS 37 COMPARACIONES, 3 DE 4 -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Comparaciones: analizabilidad y modificabilidad</h2>
+    <div class="rule"></div>
+    <div class="body col" style="gap:10px">
+      <table class="tb cp">
+        <tr><th>Indicador</th><th style="width:224px">V2</th><th style="width:224px">V3</th><th style="width:132px">Favorece</th></tr>
+        <tr class="grp"><td colspan="4">Analizabilidad · 7 comparaciones</td></tr>
+        <tr><td>Complejidad cognitiva por millar, backend ↓</td><td>32.26</td><td>27.31</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Complejidad cognitiva por millar, frontend ↓</td><td>23.61</td><td>23.57</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Complejidad cognitiva por millar, total ↓</td><td>26.33</td><td>25.33</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Complejidad ciclomática por millar, backend ↓</td><td>119.57</td><td>112.96</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Complejidad ciclomática por millar, frontend ↓</td><td>91.49</td><td>115.92</td><td><span class="fv v2">V2</span></td></tr>
+        <tr><td>Complejidad ciclomática por millar, total ↓</td><td>100.31</td><td>114.53</td><td><span class="fv v2">V2</span></td></tr>
+        <tr><td>WMC por clase: media; mediana; p90; máximo ↓</td><td>4.60; 3; 8; 65</td><td>3.87; 2; 10; 35</td><td><span class="fv dv">dividida</span></td></tr>
+        <tr class="grp"><td colspan="4">Modificabilidad · 1 comparación; la duplicación total ya consta en reusabilidad</td></tr>
+        <tr><td>WMC, clases con 20 métodos ponderados o más ↓</td><td>6 de 253 (2.37 %)</td><td>9 de 435 (2.07 %)</td><td><span class="fv v3">V3</span></td></tr>
+      </table>
+      <div class="card soft sm" style="padding:8px 16px"><b>Ciclomática del frontend:</b> SonarQube suma un punto por función, 74.9 por millar contra 53.5.</div>
+    </div>
+  </div>
+  <div class="src">↓ menor es mejor. Fuente: tablas de analizabilidad y de modificabilidad, sección 3.3.2, y Tabla F2 de la tesis.</div>
+</section>
+
+<!-- ============================================================ N-CMP4 LAS 37 COMPARACIONES, 4 DE 4 -->
+<section class="slide std" data-sec="anx">
+  <div class="main">
+    <h2 class="t">Comparaciones: testeabilidad y mantenibilidad global</h2>
+    <div class="rule"></div>
+    <div class="body col" style="gap:10px">
+      <table class="tb cp">
+        <tr><th>Indicador</th><th style="width:226px">V2</th><th style="width:210px">V3</th><th style="width:180px">Favorece</th></tr>
+        <tr class="grp"><td colspan="4">Testeabilidad · 2 comparaciones; la complejidad ciclomática ya consta en analizabilidad</td></tr>
+        <tr><td>Cobertura de líneas, backend ↑</td><td>sin pruebas</td><td>79.8 %</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Cobertura de líneas, frontend ↑</td><td>sin pruebas</td><td>sin pruebas</td><td><span class="fv sv">sin veredicto</span></td></tr>
+        <tr class="grp"><td colspan="4">Mantenibilidad global · 6 comparaciones</td></tr>
+        <tr><td>Deuda técnica, minutos por millar, backend ↓</td><td>215.22 (2,115)</td><td>24.54 (787)</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Deuda técnica, minutos por millar, frontend ↓</td><td>99.18 (2,126)</td><td>62.50 (2,262)</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Deuda técnica, minutos por millar, total ↓</td><td>135.66 (4,241)</td><td>44.66 (3,049)</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Ratio de deuda técnica, backend; frontend ↓</td><td>0.7 %; 0.3 %</td><td>0.1 %; 0.2 %</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Índice de mantenibilidad medio ↑</td><td>103.75</td><td>109.60</td><td><span class="fv v3">V3</span></td></tr>
+        <tr><td>Índice de mantenibilidad, clases bajo 65 ↓</td><td>48 de 253 (18.97 %)</td><td>6 de 435 (1.38 %)</td><td><span class="fv v3">V3</span></td></tr>
+      </table>
+      <div class="card red sm" style="padding:8px 16px"><b>37 comparaciones:</b> 27 a favor de V3 · 6 de V2 · 2 divididas · 1 empate · 1 sin veredicto</div>
+    </div>
+  </div>
+  <div class="src">↓ menor es mejor; ↑ mayor es mejor. Entre paréntesis, los minutos de deuda. Fuente: tablas de testeabilidad y de mantenibilidad global, sección 3.3.2.</div>
 </section>
 
 </main>
