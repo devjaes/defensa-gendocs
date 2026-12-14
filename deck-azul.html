@@ -127,13 +127,13 @@ svg text{font-family:'Crimson Pro',Georgia,serif}
 /* ---------- animaciones de entrada (solo al presentar) ---------- */
 @keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes crece{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-body.present .slide.active .an{animation:entra .55s cubic-bezier(.2,.7,.2,1) both}
-body.present .slide.active .an.z{animation-name:crece;animation-duration:.7s}
-body.present .slide.active .a2{animation-delay:.45s}
-body.present .slide.active .a3{animation-delay:.9s}
-body.present .slide.active .a4{animation-delay:1.35s}
-body.present .slide.active .a5{animation-delay:1.8s}
-@media (prefers-reduced-motion:reduce){body.present .slide.active .an{animation:none}}
+:is(body.present,body.consola) .slide.active .an{animation:entra .55s cubic-bezier(.2,.7,.2,1) both}
+:is(body.present,body.consola) .slide.active .an.z{animation-name:crece;animation-duration:.7s}
+:is(body.present,body.consola) .slide.active .a2{animation-delay:.45s}
+:is(body.present,body.consola) .slide.active .a3{animation-delay:.9s}
+:is(body.present,body.consola) .slide.active .a4{animation-delay:1.35s}
+:is(body.present,body.consola) .slide.active .a5{animation-delay:1.8s}
+@media (prefers-reduced-motion:reduce){:is(body.present,body.consola) .slide.active .an{animation:none}}
 @media print{.an{animation:none !important}}
 
 /* ---------- parte B: funcionalidades, cascada de la carrera, pasos y numeración ---------- */
@@ -152,13 +152,77 @@ body.present .slide.active .a5{animation-delay:1.8s}
 .nt9.q{background:#5DB8F2}
 @keyframes encola{from{background:#22C55E}to{background:#5DB8F2}}
 @keyframes reusa{from{background:#5DB8F2}to{background:#22C55E}}
-body.present .slide.active .nt9.q{animation:encola .5s 1.2s both}
-body.present .slide.active .nt9.r{animation:encola .5s 1.2s both,reusa .5s 3.4s forwards}
-body.present .slide.active .a6{animation-delay:2.25s}
-body.present .slide.active .a7{animation-delay:2.7s}
-body.present .slide.active .a8{animation-delay:3.15s}
-body.present .slide.active .a9{animation-delay:3.6s}
-@media (prefers-reduced-motion:reduce){body.present .slide.active .nt9{animation:none}}
+:is(body.present,body.consola) .slide.active .nt9.q{animation:encola .5s 1.2s both}
+:is(body.present,body.consola) .slide.active .nt9.r{animation:encola .5s 1.2s both,reusa .5s 3.4s forwards}
+:is(body.present,body.consola) .slide.active .a6{animation-delay:2.25s}
+:is(body.present,body.consola) .slide.active .a7{animation-delay:2.7s}
+:is(body.present,body.consola) .slide.active .a8{animation-delay:3.15s}
+:is(body.present,body.consola) .slide.active .a9{animation-delay:3.6s}
+@media (prefers-reduced-motion:reduce){:is(body.present,body.consola) .slide.active .nt9{animation:none}}
+/* ---------- modo presentador: consola en la laptop, diapositiva en el proyector ---------- */
+.con{display:none}
+body.consola{background:#161616;overflow:hidden;padding:0}
+body.consola .hint,body.consola .exit{display:none}
+body.consola .deck{padding:0}
+body.consola .slide{display:none;z-index:1;margin:0;box-shadow:none;zoom:1;position:fixed;transform-origin:0 0}
+body.consola .slide.active{display:block;left:var(--ax);top:var(--ay);transform:scale(var(--as));cursor:crosshair}
+body.consola .slide.sig{display:block;left:var(--bx);top:var(--by);transform:scale(var(--bs));pointer-events:none}
+body.consola .con{position:fixed;inset:0;display:grid;gap:14px 18px;padding:12px 18px 16px;box-sizing:border-box;
+  grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);background:#161616;color:#eee;font:16px/1.4 system-ui,sans-serif}
+.con button{font:600 14px system-ui,sans-serif;background:#383838;color:#fff;border:0;border-radius:6px;padding:8px 13px;cursor:pointer}
+.con button:hover{background:#4A4A4A}
+.con button.pri{background:#00345E}
+.con button.on{background:#E8A33D;color:#161616}
+.con button:focus-visible,.con input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.c-top{grid-column:1/-1;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.c-top>div{display:flex;align-items:center;gap:8px}
+.c-top .der{margin-left:auto}
+.c-num{font-size:18px;color:#BDBDBD}
+.c-num b{font-size:30px;color:#fff;font-variant-numeric:tabular-nums}
+.c-rel{font-size:18px;color:#BDBDBD}
+.c-rel b{font-size:30px;color:#fff;font-variant-numeric:tabular-nums;min-width:84px;display:inline-block}
+.c-rit{font-weight:600;border-radius:99px;padding:4px 12px;background:#2C2C2C}
+.c-rit.tarde{background:#E8A33D;color:#161616}
+.c-est{font-size:14px;color:#BDBDBD}
+.c-est::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#8A8A8A;margin-right:7px}
+.c-est.ok::before{background:#22C55E}
+.c-act,.c-sig{aspect-ratio:16/9;background:#000;border-radius:4px;width:100%}
+.c-act{outline:2px solid #5A5A5A}
+.c-act.neg{outline:4px solid #E8A33D}
+.c-izq,.c-der{min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
+.c-act,.c-sig{flex:none}
+.c-bot{display:flex;gap:8px;flex-wrap:wrap}
+.c-bot .der{margin-left:auto}
+.c-not,.c-bus{flex:1 1 0}
+.c-et{flex:none;min-height:1.4em;font-weight:600;color:#BDBDBD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-et b{color:#fff}
+.c-der .c-sig{width:72%}
+.c-not,.c-bus{min-height:0;overflow:auto;background:#222;border-radius:8px;padding:14px 18px;box-sizing:border-box}
+.c-not{font-size:calc(19px*var(--nt,1));line-height:1.45}
+.c-not p{margin:0 0 .6em}
+.c-not .av{color:#F3C77E;font-size:.82em}
+.c-not .re{color:#9A9A9A;font-size:.72em}
+.c-not .fin{background:#4A3A1A;color:#FFE0A8;border-radius:4px;padding:1px 4px}
+.c-not h4{margin:.2em 0;font-size:1em;color:#fff}
+.c-bus{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.c-bus input{font:16px system-ui,sans-serif;padding:9px 12px;border-radius:6px;border:1px solid #555;background:#111;color:#fff;width:100%;box-sizing:border-box}
+.c-bus input.on{border-color:#E8A33D;outline:2px solid #E8A33D}
+.c-bus li.nada,.c-bus li.nada:hover{background:none;color:#BDBDBD;cursor:default}
+.c-bus ul{list-style:none;margin:0;padding:0;overflow:auto;min-height:0}
+.c-bus li{display:flex;gap:10px;align-items:baseline;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:15px}
+.c-bus li:hover,.c-bus li.sel{background:#3A3A3A}
+.c-bus li span{flex:1}
+.c-bus li em{font-style:normal;font-weight:700;color:#F3C77E;white-space:nowrap}
+.c-arr{display:none}
+body.proyector .exit{display:none}
+body.proyector .c-arr{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;background:rgba(0,0,0,.95);color:#fff;font:600 26px/1.35 system-ui,sans-serif;text-align:center;padding:24px;cursor:pointer!important}
+body.proyector .c-arr *{cursor:pointer!important}
+body.proyector .c-arr small{font-weight:400;font-size:17px;color:#CFCFCF}
+body.proyector .c-arr button{font:600 15px system-ui,sans-serif;background:#383838;color:#fff;border:0;border-radius:6px;padding:9px 16px}
+body.proyector.lleno .c-arr{display:none}
+.c-neg{display:none;position:fixed;inset:0;z-index:70;background:#000}
+body.proyector.negro .c-neg{display:block}
+@media print{.con,.c-arr,.c-neg{display:none !important}}
 /* ---------- ampliación de capturas y clips ---------- */
 .zoom{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);align-items:center;justify-content:center;cursor:zoom-out}
 /* Puntero propio: al presentar, un punto rojo reemplaza al cursor, lo sigue y se apaga solo. */
@@ -300,7 +364,7 @@ body.present .ptr.on{opacity:1;transition:none}
 </style>
 </head>
 <body>
-<div class="hint"><button type="button" id="btn-present">Presentar</button><b>P</b> presentar · <b>← →</b> o un toque para avanzar (toque a la izquierda para retroceder) · <b>Esc</b> o <b>×</b> para salir · clic en una captura para ampliarla<a id="otro-tema" href="deck.html">Ver en paleta granate</a></div>
+<div class="hint"><button type="button" id="btn-present">Presentar</button><button type="button" id="btn-consola">Modo presentador</button><b>P</b> presentar · <b>S</b> modo presentador (dos pantallas) · <b>← →</b> o un toque para avanzar (toque a la izquierda para retroceder) · <b>Esc</b> o <b>×</b> para salir · clic en una captura para ampliarla<a id="otro-tema" href="deck.html">Ver en paleta granate</a></div>
 <div class="zoom" id="zoom" aria-hidden="true"></div>
 <div class="ptr" id="ptr" aria-hidden="true"></div>
 <button type="button" class="exit" id="btn-exit" aria-label="Salir de la presentación">×</button>
@@ -548,6 +612,31 @@ body.present .ptr.on{opacity:1;transition:none}
     </div>
   </div>
   <div class="src">Fuente: cuestionario a las nueve secretarias de carrera, ítems I2.1 a I2.3 e I1.4, I2.4 e I1.5; entrevista a la secretaria de facultad, E2.1, E2.3 y E2.4.</div>
+</section>
+
+<!-- ============================================================ POBLACIÓN, OTRA VEZ PARA LA POBLACIÓN B -->
+<section class="slide std" data-sec="met">
+  <div class="main">
+    <h2 class="t">Población</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:28px;align-items:stretch">
+      <div class="card out topline f1 an" style="padding:22px 28px">
+        <div class="icl"><svg class="ic lg g"><use href="#i-users"/></svg><span class="lbl" style="font-size:28px">A · Personal</span></div>
+        <div style="margin-top:12px"><span class="big" style="font-size:72px">10</span> <span class="txt mut">personas, censo</span></div>
+        <div class="row" style="margin-top:26px;gap:16px;align-items:center"><span class="mid" style="width:56px;text-align:right">1</span><div><div class="txt"><b>secretaria de facultad</b></div><div class="sm mut">entrevista</div></div></div>
+        <div class="row" style="margin-top:18px;gap:16px;align-items:center"><span class="mid" style="width:56px;text-align:right">9</span><div><div class="txt"><b>secretarias de carrera</b></div><div class="sm mut">cuestionario</div></div></div>
+      </div>
+      <div class="card out topline f1 an a2" style="padding:22px 28px">
+        <div class="icl"><svg class="ic lg g"><use href="#i-code"/></svg><span class="lbl" style="font-size:28px">B · Código fuente</span></div>
+        <div style="margin-top:12px"><span class="big" style="font-size:72px">2</span> <span class="txt mut">versiones, censo</span></div>
+        <table style="width:100%;border-collapse:collapse;margin-top:22px;font-size:28px;line-height:1.25">
+          <tr><td></td><td style="text-align:right;width:96px;font-weight:700;color:var(--v2)">V2</td><td style="text-align:right;width:96px;font-weight:700;color:var(--g)">V3</td></tr>
+          <tr><td style="padding-top:12px">Clases, backend</td><td style="text-align:right;padding-top:12px"><b>253</b></td><td style="text-align:right;padding-top:12px"><b>435</b></td></tr>
+          <tr><td style="padding-top:12px">Módulos, frontend</td><td style="text-align:right;padding-top:12px"><b>276</b></td><td style="text-align:right;padding-top:12px"><b>534</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============================================================ MÉTRICAS -->
@@ -856,119 +945,6 @@ body.present .ptr.on{opacity:1;transition:none}
   <div class="src">Fuente: PHPMetrics sobre el backend de GENDocs V2 (un ciclo entre tareas en cola y servicios); arquitectura de GENDocs V3, con dependencias en un solo sentido hacia tres paquetes transversales.</div>
 </section>
 
-<!-- ============================================================ CONFIGURACIÓN DINÁMICA: REGISTRO DE UNA CARRERA -->
-<section class="slide std" data-sec="oe2">
-  <div class="main">
-    <h2 class="t">Configuración dinámica de módulos</h2>
-    <div class="rule"></div>
-    <div class="body row" style="gap:22px;align-items:stretch">
-      <div class="col" style="width:290px;flex:none;gap:6px">
-        <div class="lbl">Registrar una carrera</div>
-        <div class="shot" style="align-self:flex-start"><img src="img/f-carrera.png" alt="Formulario para registrar una carrera nueva" style="width:100%;display:block"></div>
-      </div>
-      <div class="f1 col" style="gap:6px">
-        <div class="lbl">Al pulsar Crear, sin cambiar el código</div>
-        <div class="cas an"><span class="tg db">Datos</span><span>Carrera registrada</span></div>
-        <div class="cas an a2"><span class="tg am">Datos y Drive</span><span>Módulo de la carrera, con su carpeta</span></div>
-        <div class="cas an a3"><span class="tg am">Datos y Drive</span><span>Año vigente del módulo, con su carpeta</span></div>
-        <div class="cas an a4"><span class="tg dr">Drive</span><span>Tres plantillas base: compilación, general y separador</span></div>
-        <div class="cas an a5"><span class="tg db">Datos</span><span>Cuatro submódulos: Consejos, Procesos, Documentos y Representantes</span></div>
-        <div class="cas an a6"><span class="tg dr">Drive</span><span>Carpetas de Procesos y de Consejos del año</span></div>
-        <div class="cas an a7"><span class="tg db">Datos</span><span>Tres modalidades de titulación vinculadas</span></div>
-        <div class="card red an a9" style="padding:9px 16px;margin-top:4px"><div class="sm">Menú, rutas y permisos salen de estos registros; la numeración arranca en 1 con el primer documento del año.</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="src">Antes de crear se verifica un nombre único, un código de módulo válido y que existan plantillas de origen. Captura con datos ficticios.</div>
-</section>
-
-<!-- ============================================================ 21 NUBE -->
-<section class="slide std" data-sec="oe2">
-  <div class="main">
-    <h2 class="t">Organización automatizada de archivos en la nube</h2>
-    <div class="rule"></div>
-    <div class="body row" style="gap:20px;align-items:center">
-      <div class="f1">
-        <ul class="tree">
-          <li><span class="node root"><svg class="ic"><use href="#i-cloud"/></svg>Carpeta raíz</span>
-            <ul><li><span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Carpeta del módulo</span> <span class="mut">carrera, consejo o Secretaría de Facultad</span>
-              <ul>
-                <li><span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Procesos</span> → <span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Carpeta del proceso</span> → <span class="node f"><svg class="ic"><use href="#i-file"/></svg>Plantillas</span></li>
-                <li><span class="node hl"><svg class="ic"><use href="#i-folder"/></svg>Año vigente</span>
-                  <ul>
-                    <li><span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Consejos</span> → <span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Carpeta del consejo</span> → <span class="node f"><svg class="ic"><use href="#i-file"/></svg>Documentos</span></li>
-                    <li><span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Actas de grado</span> → <span class="node f"><svg class="ic"><use href="#i-file"/></svg>Hojas de calificaciones</span></li>
-                    <li><span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Certificaciones</span> → <span class="node f"><svg class="ic"><use href="#i-award"/></svg>Certificaciones emitidas</span></li>
-                  </ul>
-                </li>
-                <li><span class="node"><svg class="ic g"><use href="#i-archive"/></svg>Años anteriores</span> <span class="mut">intactos tras el reinicio anual</span></li>
-              </ul>
-            </li></ul>
-          </li>
-        </ul>
-      </div>
-      <div class="col" style="width:290px;gap:14px">
-        <div class="card red"><svg class="ic lg"><use href="#i-key"/></svg><div class="sm" style="margin-top:6px">Cuenta de servicio a cargo de la Secretaría de Facultad</div></div>
-        <div class="card"><div class="sm">Carpeta de pruebas separada de la de operación</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="src">Origen: entrevista, E1.2 (pérdida de acceso por cuentas personales) y E2.4; cuestionario, I2.2 (media 4.56).</div>
-</section>
-
-<!-- ============================================================ CONTROL DE ACCESO GRANULAR -->
-<section class="slide std" data-sec="oe2">
-  <div class="main">
-    <h2 class="t">Control de acceso granular</h2>
-    <div class="rule"></div>
-    <div class="body row" style="gap:26px;align-items:stretch">
-      <div style="width:540px;flex:none">
-        <div class="row legend" style="gap:0"><span style="width:369px;margin:0">Administrador</span><span style="width:171px;margin:0">Secretaria</span></div>
-        <div class="shot an z" style="margin-top:6px"><video src="video/op-permiso.mp4" poster="video/op-permiso.jpg" muted loop playsinline preload="auto" style="width:540px;height:437px"></video></div>
-      </div>
-      <div class="f1 col" style="gap:12px">
-        <div class="lbl">Un permiso combina</div>
-        <div><span class="chip solid">Rol</span><span class="chip">Módulo y submódulo</span><span class="chip">Carrera, en actas de grado</span></div>
-        <div class="lbl" style="margin-top:6px">Al guardar un permiso</div>
-        <div class="step-n an a2"><span class="letter L-A">1</span><span class="sm">El servidor avisa por socket a la sesión del usuario</span></div>
-        <div class="step-n an a3"><span class="letter L-A">2</span><span class="sm">El navegador pide un token nuevo con los permisos</span></div>
-        <div class="step-n an a4"><span class="letter L-A">3</span><span class="sm">El menú se rearma sin recargar la página</span></div>
-        <div class="nt" style="margin-top:auto">Cada petición se valida contra el token: 401 sin sesión, 403 sin permiso.</div>
-      </div>
-    </div>
-  </div>
-  <div class="src">Clip del sistema con datos ficticios: el administrador concede el módulo Software y el menú de la otra sesión lo muestra al instante.</div>
-</section>
-
-<!-- ============================================================ CONSEJOS -->
-<section class="slide std" data-sec="oe2">
-  <div class="main">
-    <h2 class="t">Consejos</h2>
-    <div class="rule"></div>
-    <div class="body row" style="gap:24px;align-items:stretch">
-      <div class="col" style="width:600px;flex:none;gap:12px">
-        <div class="shot an"><img src="img/f-consejo.png" alt="Asistencia de una sesión de consejo con el presidente en primer lugar" style="width:100%;display:block"></div>
-        <div class="card f1 an a2" style="padding:12px 18px;display:flex;flex-direction:column;justify-content:space-around">
-          <div class="sm icl"><svg class="ic g"><use href="#i-users"/></svg>Miembros por defecto de cada módulo</div>
-          <div class="sm icl"><svg class="ic g"><use href="#i-users"/></svg>Principales con su suplente</div>
-          <div class="sm icl"><svg class="ic g"><use href="#i-target"/></svg>Un solo presidente, siempre primero</div>
-          <div class="sm icl"><svg class="ic g"><use href="#i-shield"/></svg>Sin dos consejos a la misma hora con un miembro en común</div>
-          <div class="sm icl"><svg class="ic g"><use href="#i-lock"/></svg>Consejo cerrado: asistencia congelada</div>
-        </div>
-      </div>
-      <div class="card red f1 an a3" style="padding:16px 22px;display:flex;flex-direction:column;gap:10px">
-        <div class="lbl">Recopilación de la sesión</div>
-        <div class="txt">Los documentos del consejo se unen en un solo Word, con encabezado y separadores.</div>
-        <div class="lbl" style="margin-top:6px">Problema</div>
-        <div class="sm">Unirlos por la API de Google chocaba con su límite de llamadas.</div>
-        <div class="lbl" style="margin-top:6px">Solución</div>
-        <div class="sm">Cada documento se descarga una vez y se une en el servidor, con una reconstrucción en TypeScript de la librería de PHP que usaba GENDocs V2.</div>
-      </div>
-    </div>
-  </div>
-  <div class="src">Captura del sistema con datos ficticios: asistencia de una sesión con el presidente en primer lugar.</div>
-</section>
-
 <!-- ============================================================ NUMERACIÓN -->
 <section class="slide std" data-sec="oe2">
   <div class="main">
@@ -1065,6 +1041,90 @@ body.present .ptr.on{opacity:1;transition:none}
     </div>
   </div>
   <div class="src">Captura del sistema con datos ficticios: tribunal de un acta con presidente, miembros principales y tutor.</div>
+</section>
+
+<!-- ============================================================ CONFIGURACIÓN DINÁMICA: REGISTRO DE UNA CARRERA -->
+<section class="slide std" data-sec="oe2">
+  <div class="main">
+    <h2 class="t">Configuración dinámica de módulos</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:22px;align-items:stretch">
+      <div class="col" style="width:420px;flex:none;gap:6px">
+        <div class="lbl">Registrar una carrera</div>
+        <div class="shot" style="align-self:flex-start"><video src="video/op-carrera.mp4" poster="video/op-carrera.jpg" muted loop playsinline preload="auto" style="width:420px;height:378px" aria-label="Clip: el administrador llena el formulario de una carrera nueva con datos ficticios y se detiene sobre el botón Crear"></video></div>
+      </div>
+      <div class="f1 col" style="gap:6px">
+        <div class="lbl">Al pulsar Crear, sin cambiar el código</div>
+        <div class="cas an"><span class="tg db">Datos</span><span>Carrera registrada</span></div>
+        <div class="cas an a2"><span class="tg am">Datos y Drive</span><span>Módulo de la carrera, con su carpeta</span></div>
+        <div class="cas an a3"><span class="tg am">Datos y Drive</span><span>Año vigente del módulo, con su carpeta</span></div>
+        <div class="cas an a4"><span class="tg dr">Drive</span><span>Tres plantillas base: compilación, general y separador</span></div>
+        <div class="cas an a5"><span class="tg db">Datos</span><span>Cuatro submódulos: Consejos, Procesos, Documentos y Representantes</span></div>
+        <div class="cas an a6"><span class="tg dr">Drive</span><span>Carpetas de Procesos y de Consejos del año</span></div>
+        <div class="cas an a7"><span class="tg db">Datos</span><span>Tres modalidades de titulación vinculadas</span></div>
+        <div class="card red an a9" style="padding:9px 16px;margin-top:4px"><div class="sm">Menú, rutas y permisos salen de estos registros; la numeración arranca en 1 con el primer documento del año.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Antes de crear se verifica un nombre único, un código de módulo válido y que existan plantillas de origen. Clip del sistema con datos ficticios; clic para ampliarlo.</div>
+</section>
+
+<!-- ============================================================ 21 NUBE -->
+<section class="slide std" data-sec="oe2">
+  <div class="main">
+    <h2 class="t">Organización automatizada de archivos en la nube</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:20px;align-items:center">
+      <div class="f1">
+        <ul class="tree">
+          <li><span class="node root"><svg class="ic"><use href="#i-cloud"/></svg>Carpeta raíz</span>
+            <ul><li><span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Carpeta del módulo</span> <span class="mut">carrera, consejo o Secretaría de Facultad</span>
+              <ul>
+                <li><span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Procesos</span> → <span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Carpeta del proceso</span> → <span class="node f"><svg class="ic"><use href="#i-file"/></svg>Plantillas</span></li>
+                <li><span class="node hl"><svg class="ic"><use href="#i-folder"/></svg>Año vigente</span>
+                  <ul>
+                    <li><span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Consejos</span> → <span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Carpeta del consejo</span> → <span class="node f"><svg class="ic"><use href="#i-file"/></svg>Documentos</span></li>
+                    <li><span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Actas de grado</span> → <span class="node f"><svg class="ic"><use href="#i-file"/></svg>Hojas de calificaciones</span></li>
+                    <li><span class="node"><svg class="ic g"><use href="#i-folder"/></svg>Certificaciones</span> → <span class="node f"><svg class="ic"><use href="#i-award"/></svg>Certificaciones emitidas</span></li>
+                  </ul>
+                </li>
+                <li><span class="node"><svg class="ic g"><use href="#i-archive"/></svg>Años anteriores</span> <span class="mut">intactos tras el reinicio anual</span></li>
+              </ul>
+            </li></ul>
+          </li>
+        </ul>
+      </div>
+      <div class="col" style="width:290px;gap:14px">
+        <div class="card red"><svg class="ic lg"><use href="#i-key"/></svg><div class="sm" style="margin-top:6px">Cuenta de servicio a cargo de la Secretaría de Facultad</div></div>
+        <div class="card"><div class="sm">Carpeta de pruebas separada de la de operación</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Origen: entrevista, E1.2 (pérdida de acceso por cuentas personales) y E2.4; cuestionario, I2.2 (media 4.56).</div>
+</section>
+
+<!-- ============================================================ CONTROL DE ACCESO GRANULAR -->
+<section class="slide std" data-sec="oe2">
+  <div class="main">
+    <h2 class="t">Control de acceso granular</h2>
+    <div class="rule"></div>
+    <div class="body row" style="gap:26px;align-items:stretch">
+      <div style="width:540px;flex:none">
+        <div class="row legend" style="gap:0"><span style="width:369px;margin:0">Administrador</span><span style="width:171px;margin:0">Secretaria</span></div>
+        <div class="shot an z" style="margin-top:6px"><video src="video/op-permiso.mp4" poster="video/op-permiso.jpg" muted loop playsinline preload="auto" style="width:540px;height:437px"></video></div>
+      </div>
+      <div class="f1 col" style="gap:12px">
+        <div class="lbl">Un permiso combina</div>
+        <div><span class="chip solid">Rol</span><span class="chip">Módulo y submódulo</span><span class="chip">Carrera, en actas de grado</span></div>
+        <div class="lbl" style="margin-top:6px">Al guardar un permiso</div>
+        <div class="step-n an a2"><span class="letter L-A">1</span><span class="sm">El servidor avisa por socket a la sesión del usuario</span></div>
+        <div class="step-n an a3"><span class="letter L-A">2</span><span class="sm">El navegador pide un token nuevo con los permisos</span></div>
+        <div class="step-n an a4"><span class="letter L-A">3</span><span class="sm">El menú se rearma sin recargar la página</span></div>
+        <div class="nt" style="margin-top:auto">Cada petición se valida contra el token: 401 sin sesión, 403 sin permiso.</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Clip del sistema con datos ficticios: el administrador concede el módulo Software y el menú de la otra sesión lo muestra al instante.</div>
 </section>
 
 <!-- ============================================================ 24 DIVISOR OE3 -->
@@ -1317,6 +1377,24 @@ body.present .ptr.on{opacity:1;transition:none}
     <div class="card out f1" style="text-align:center;padding:14px 12px"><div class="big" style="font-size:46px">0</div><div class="nt">ciclos de dependencia</div></div>
     <div class="card out f1" style="text-align:center;padding:14px 12px"><div class="big" style="font-size:46px">95.86 %</div><div class="nt">clases cohesionadas</div></div>
     <div class="card out f1" style="text-align:center;padding:14px 12px"><div class="big" style="font-size:46px">20 de 20</div><div class="nt">requisitos cumplidos</div></div>
+  </div>
+</section>
+
+<!-- ============================================================ PORTADA, COPIA PARA LA RONDA DE PREGUNTAS -->
+<section class="slide cover">
+  <div class="ribbon-line"></div><div class="ribbon"></div>
+  <img class="cv-uta" src="img/uta_logo.png" alt="Universidad Técnica de Ambato">
+  <img class="cv-fisei" src="img/logofisei.png" alt="FISEI">
+  <div class="cv-body">
+    <div class="cv-u">UNIVERSIDAD TÉCNICA DE AMBATO</div>
+    <div class="cv-f">FACULTAD DE INGENIERÍA EN SISTEMAS,<br>ELECTRÓNICA E INDUSTRIAL</div>
+    <div class="cv-c">CARRERA DE SOFTWARE</div>
+    <div class="cv-tema">TEMA</div>
+    <h1>SISTEMA WEB MODULAR PARA LA GESTIÓN DOCUMENTAL ACADÉMICO-ADMINISTRATIVA DE LA FISEI-UTA Y SU INCIDENCIA EN LA MANTENIBILIDAD (ISO/IEC 25010)</h1>
+    <div class="cv-rule"><i></i><b></b><i></i></div>
+    <p class="cv-grado">Trabajo de titulación, modalidad Proyecto de Investigación, previo a la obtención del título de Ingeniero de Software</p>
+    <div class="cv-who"><b>AUTOR:</b> Jair Alexis Mera Toasa<br><b>TUTOR:</b> Ing. Santiago David Jara Moya MSc.</div>
+    <div class="cv-place">Ambato, Ecuador · 2026</div>
   </div>
 </section>
 
@@ -2075,24 +2153,33 @@ body.present .ptr.on{opacity:1;transition:none}
     }
   });
   let cur=0;
+  // Modo presentador: esta ventana es la consola, o bien la que se lleva al proyector.
+  const esProyector=new URLSearchParams(location.search).has('proyector')&&!!window.opener;
+  const consola=()=>document.body.classList.contains('consola');
+  const TECLAS=['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','PageDown','PageUp','Home','End','Enter','Backspace','Escape','F5'];
+  let viva=0, otraPantalla=false;   // último mensaje de la consola; si la TV está en otra pantalla que la consola
+  const TITULO=document.title; let win=null, zk=null, negro=false;
   function fit(){
     document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720));
     document.documentElement.style.setProperty('--z',Math.min(1,(innerWidth-48)/1280));
   }
   // Clips: al presentar corre solo el de la diapositiva activa, desde el inicio.
   function clips(){
-    if(!presenta()) return;
+    if(!presenta()&&!consola()) return;
     slides.forEach((s,k)=>s.querySelectorAll('video').forEach(v=>{
       if(k===cur){try{v.currentTime=0}catch(err){} v.play().catch(()=>{})} else v.pause();
     }));
   }
-  function show(i){
-    cur=Math.max(0,Math.min(slides.length-1,i));
+  function show(i,remoto){
+    const previa=cur; cur=Math.max(0,Math.min(slides.length-1,i));
+    if(esProyector||consola()){zk=null; if(!consola()) cerrarZoom(); if(!remoto) enviar({t:'ir',n:cur})}
     slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
-    if(presenta()){try{history.replaceState(null,'','#'+(cur+1))}catch(err){}}
-    clips();
+    if(presenta()||consola()){try{history.replaceState(null,'','#'+(cur+1))}catch(err){}}
+    if(consola()&&previa===0&&cur===1&&!corre&&!va()) reloj(true);   // el reloj arranca al salir de la portada
+    clips(); if(consola()) pintarCon();
   }
   function present(on){
+    if(esProyector&&!on) return;
     document.body.classList.toggle('present',on); show(cur);
     if(!on){slides[cur].scrollIntoView({block:'center'}); visibles()}
   }
@@ -2102,7 +2189,7 @@ body.present .ptr.on{opacity:1;transition:none}
     if(!('IntersectionObserver' in window)) return;
     if(!io){
       io=new IntersectionObserver(es=>es.forEach(e=>{
-        if(presenta()) return;
+        if(presenta()||consola()) return;
         if(e.isIntersecting) e.target.play().catch(()=>{}); else e.target.pause();
       }),{threshold:.6});
       document.querySelectorAll('.slide video').forEach(v=>io.observe(v));
@@ -2116,15 +2203,28 @@ body.present .ptr.on{opacity:1;transition:none}
     if(c.tagName==='VIDEO'){c.muted=true;c.loop=true;c.currentTime=el.currentTime||0;c.play().catch(()=>{})}
     zoom.innerHTML=''; zoom.appendChild(c); zoom.classList.add('on');
   }
-  zoom.addEventListener('click',e=>{e.stopPropagation();cerrarZoom()});
+  zoom.addEventListener('click',e=>{e.stopPropagation();if(esProyector) ponerZoom(null); else cerrarZoom()});
   document.querySelectorAll('.shot img, .shot video, .hshot img').forEach(el=>{
     el.style.cursor='zoom-in';
-    el.addEventListener('click',e=>{e.stopPropagation();abrirZoom(el)});
+    el.addEventListener('click',e=>{e.stopPropagation();
+      if(consola()||esProyector){const k=ampliables().indexOf(el); ponerZoom(zk===k?null:k)} else abrirZoom(el)});
     el.addEventListener('dblclick',e=>e.stopPropagation());
   });
   addEventListener('keydown',e=>{
+    if(consola()){if(!(e.metaKey||e.ctrlKey||e.altKey)&&tecla(e.key)) e.preventDefault();return}
+    if(esProyector&&Date.now()-viva<4000){   // hay consola: ella interpreta todas las teclas
+      if(e.metaKey||e.ctrlKey||e.altKey||!(e.key.length===1||TECLAS.includes(e.key))) return;
+      e.preventDefault(); enviar({t:'tecla',k:e.key}); return;
+    }
+    if(esProyector){
+      if(e.key==='b'||e.key==='B'||e.key==='.'){ponerNegro(!negro);return}
+      if(negro&&e.key!=='Escape'){e.preventDefault();ponerNegro(false);return}
+      if(zk!=null){e.preventDefault();ponerZoom(null);return}
+      if(/^([pPsS]|Escape)$/.test(e.key)) return;
+    }
     if(zoom.classList.contains('on')){e.preventDefault();cerrarZoom();return}
     const p=presenta();
+    if(!p&&(e.key==='s'||e.key==='S')&&!e.metaKey&&!e.ctrlKey){presentador(true);abrirProyector();return}
     if(e.key==='p'||e.key==='P'){present(!p);return}
     if(!p) return;
     if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1)}
@@ -2134,7 +2234,7 @@ body.present .ptr.on{opacity:1;transition:none}
     else if(e.key==='Escape') present(false);
   });
   slides.forEach((s,k)=>{
-    s.addEventListener('dblclick',()=>{if(!presenta()){cur=k;present(true)}});
+    s.addEventListener('dblclick',()=>{if(!presenta()&&!consola()){cur=k;present(true)}});
     s.addEventListener('click',e=>{
       if(!presenta()) return;
       const r=s.getBoundingClientRect();
@@ -2150,17 +2250,252 @@ body.present .ptr.on{opacity:1;transition:none}
     ptr.classList.toggle('zi',!!(e.target.closest&&e.target.closest('.shot img, .shot video, .hshot img')));
     ptr.classList.add('on'); clearTimeout(tPtr); tPtr=setTimeout(()=>ptr.classList.remove('on'),3000);
   });
+  // ---------- modo presentador ----------
+  // La ventana original pasa a ser la consola (laptop) y abre otra con la diapositiva (proyector).
+  // Se hablan por postMessage, que también funciona al abrir el archivo sin servidor ni internet.
+  function enviar(m){
+    const w= esProyector ? window.opener : win;
+    if(w&&!w.closed){try{w.postMessage(Object.assign({gd:1},m),'*')}catch(err){}}
+  }
+  addEventListener('message',e=>{
+    const m=e.data; if(!m||m.gd!==1) return;
+    if(esProyector){ if(e.source!==window.opener) return; viva=Date.now() }
+    else { if(!consola()||!e.source) return; if(m.t==='hola'){const otra=win!==e.source; win=e.source; enviar(otra||m.ini?{t:'estado',n:cur,k:zk,v:negro}:{t:'aqui'});
+      otraPantalla=!!m.p&&(m.p[0]!==screen.availLeft||m.p[1]!==screen.availTop); estadoCon(); return} if(e.source!==win) return }
+    if(m.t==='ir'){ if(m.n!==cur) show(m.n,true) }
+    else if(m.t==='tecla'&&!esProyector) tecla(String(m.k));
+    else if(m.t==='zoom') ponerZoom(m.k,true);
+    else if(m.t==='negro') ponerNegro(m.v,true);
+    else if(m.t==='ptr'&&esProyector) punteroRemoto(m);
+    else if(m.t==='estado'&&esProyector){ if(m.n!==cur) show(m.n,true); ponerZoom(m.k,true); ponerNegro(m.v,true) }
+  });
+  function punteroRemoto(m){
+    const r=slides[cur].getBoundingClientRect();
+    clearTimeout(tPtr);
+    if(m.x==null){ptr.classList.remove('on');return}
+    ptr.style.transform=`translate(${r.left+m.x*r.width}px,${r.top+m.y*r.height}px)`;
+    ptr.classList.toggle('zi',!!m.z); ptr.classList.add('on');
+    tPtr=setTimeout(()=>ptr.classList.remove('on'),3000);
+  }
+  const ampliables=()=>[...slides[cur].querySelectorAll('.shot img, .shot video, .hshot img')];
+  // En la consola la ampliación no se dibuja: solo se avisa al proyector.
+  function ponerZoom(k,remoto){
+    zk= k==null ? null : k;
+    if(!consola()){ if(zk==null) cerrarZoom(); else if(ampliables()[zk]) abrirZoom(ampliables()[zk]) }
+    if(!remoto) enviar({t:'zoom',k:zk});
+    if(consola()) pintarCon();
+  }
+  function ponerNegro(v,remoto){
+    negro=!!v; document.body.classList.toggle('negro',negro);
+    if(!remoto) enviar({t:'negro',v:negro});
+    if(consola()) pintarCon();
+  }
+
+  const C={}; let t0=0, acum=0, corre=false, tBus=0, antes=null, lista=[], sel=0;
+  const MAX=20*60, FIN=slides.findIndex(s=>s.dataset.sec==='anx')-1;   // diapositivas principales: hasta antes del divisor del anexo
+  const titulo=k=>{const h=slides[k]&&slides[k].querySelector('h1,h2'); return h?h.textContent.replace(/\s+/g,' ').trim():''};
+  const mmss=s=>{s=Math.max(0,Math.round(s)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  const va=()=>acum+(corre?(Date.now()-t0)/1000:0);
+  const nota=k=>((window.NOTAS||{}).diapositivas||{})[k+1];
+  const guardar=()=>{try{sessionStorage.setItem('gd-consola',JSON.stringify({acum:va(),corre}))}catch(err){}};
+  function reloj(on){ if(on&&!corre){t0=Date.now();corre=true} else if(!on&&corre){acum=va();corre=false} guardar(); tic() }
+  function tic(){
+    if(!consola()) return;
+    const s=va(); C.t.textContent=mmss(s); C.run.textContent= corre?'Pausar':(s?'Seguir':'Iniciar');
+    // Ritmo: compara con el tiempo previsto en el guion hasta esta diapositiva.
+    let a=0, hay=false; for(let k=0;k<cur&&k<FIN;k++){const n=nota(k); if(n){a+=n.t;hay=true}}
+    const n=nota(cur); C.rit.className='c-rit';
+    if(!hay&&!n||cur>=FIN||!s){C.rit.hidden=true}
+    else{ C.rit.hidden=false; const fin=a+(n?n.t:0);
+      if(s>fin+15){C.rit.textContent='atrasado '+mmss(s-fin);C.rit.classList.add('tarde')}
+      else if(s<a-15) C.rit.textContent='adelantado '+mmss(a-s);
+      else C.rit.textContent='a tiempo' }
+    C.t.style.color= s>MAX?'#FF7B7B':''; estadoCon();
+  }
+  function estadoCon(){
+    if(!consola()) return; const ok=!!win&&!win.closed;
+    C.est.textContent= ok?'TV conectada':'Sin ventana en la TV'; C.est.classList.toggle('ok',ok);
+    C.abrir.classList.toggle('pri',!ok);
+  }
+  function medidas(){
+    if(!consola()) return; const st=document.documentElement.style;
+    for(const [el,x,y,s] of [[C.act,'--ax','--ay','--as'],[C.sig,'--bx','--by','--bs']]){
+      const r=el.getBoundingClientRect(); st.setProperty(x,r.left+'px'); st.setProperty(y,r.top+'px'); st.setProperty(s,r.width/1280);
+    }
+  }
+  function pintarCon(){
+    slides.forEach((s,k)=>s.classList.toggle('sig',k===cur+1));
+    C.n.textContent=cur+1; C.de.textContent= cur<FIN ? 'de '+FIN : 'anexo, de '+slides.length;
+    C.sigt.innerHTML= cur+1<slides.length ? `Sigue ${cur+2}: <b></b>` : 'Última diapositiva';
+    const b=C.sigt.querySelector('b'); if(b) b.textContent=titulo(cur+1)||'Portada de objetivo';
+    C.act.classList.toggle('neg',negro||zk!=null);
+    C.aviso.textContent= negro?'Pantalla en negro en la TV (punto para volver)': zk!=null?'Captura ampliada en la TV (flecha o clic para cerrar)':'En la TV: señalar con el celular o moviendo el ratón aquí; clic en una captura para ampliarla';
+    C.neg.classList.toggle('on',negro);
+    C.volver.hidden= antes==null; if(antes!=null) C.volver.textContent='Volver a la '+(antes+1);
+    const n=nota(cur), N=window.NOTAS; let h='';
+    if(n){
+      h+=n.av.filter(x=>!/^(Historia|-)/.test(x)).map(x=>`<p class="av">${x}</p>`).join('');
+      // La última oración va resaltada: al oírla, toca pasar.
+      h+=n.di.map((p,i)=>{ if(i<n.di.length-1) return `<p>${p}</p>`;
+        const c=p.search(/[^.!?]+[.!?]+$/); return `<p>${p.slice(0,c<0?0:c)}<span class="fin" title="Al oír esto, pasar a la siguiente">${p.slice(c<0?0:c).trim()}</span></p>` }).join('');
+      h+=n.av.filter(x=>/^Historia/.test(x)).concat(n.re).map(x=>`<p class="re">${x}</p>`).join('');
+    }
+    if(cur>=FIN&&N) h+=N.preguntas.filter(q=>q.d.includes(cur+1)).map(q=>`<h4>${q.p}</h4><p>${q.r}</p>`).join('');
+    C.not.innerHTML= h || `<p class="re">${N?'Esta diapositiva no tiene notas.':'Esta copia no incluye las notas del guion.'}</p>`;
+    C.not.scrollTop=0; tic(); medidas();
+  }
+  function saltar(k){ if(k<0||k>=slides.length) return; if(k!==cur) antes=cur; show(k) }
+  const plano=s=>s.replace(/<[^>]+>/g,'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  function buscar(){
+    const q=plano(C.q.value.trim()), N=window.NOTAS||{preguntas:[],temas:[]}; lista=[]; sel=0;
+    if(/^\d+$/.test(q)){const k=+q-1; if(slides[k]) lista.push({p:titulo(k)||'Diapositiva',k})}
+    else {
+      const ps=q.split(/\s+/).filter(Boolean), va_=t=>ps.every(p=>plano(t).includes(p));
+      // Primero lo que coincide en el título; al final, las preguntas que solo coinciden en la respuesta.
+      const preg=enTitulo=>N.preguntas.forEach(x=>{ if(va_(x.p)===enTitulo&&va_(x.p+' '+x.r)) lista.push({p:x.p.replace(/<[^>]+>/g,''),k:x.d.length?x.d[0]-1:null,x}) });
+      if(q) preg(true);
+      N.temas.forEach(x=>{ if(va_(x.p)) lista.push({p:x.p,k:x.d[0]-1}) });
+      slides.forEach((s,k)=>{const t=titulo(k); if(t&&va_(t)&&(q||k>=FIN)&&!lista.some(l=>l.k===k&&!q)) lista.push({p:t,k})});
+      if(q) preg(false);
+    }
+    C.ul.innerHTML=''; lista.slice(0,60).forEach((l,i)=>{
+      const li=document.createElement('li'), a=document.createElement('span'), b=document.createElement('em');
+      a.textContent=l.p; b.textContent= l.k==null?'ver nota':l.k+1; li.append(a,b); if(i===sel) li.className='sel';
+      li.addEventListener('click',()=>elegir(i)); C.ul.append(li);
+    });
+    if(!lista.length) C.ul.innerHTML='<li class="nada">Sin resultados. Esc para borrar.</li>';
+  }
+  function marcar(i){
+    const li=[...C.ul.querySelectorAll('li:not(.nada)')]; if(!li.length) return;
+    sel=Math.max(0,Math.min(li.length-1,i)); li.forEach((x,j)=>x.classList.toggle('sel',j===sel)); li[sel].scrollIntoView({block:'nearest'});
+  }
+  function elegir(i){const l=lista[i]; if(!l) return; escribir('');
+    if(l.k==null){C.not.innerHTML=`<h4>${l.x.p}</h4><p>${l.x.r}</p>`;C.not.scrollTop=0} else saltar(l.k) }
+  async function abrirProyector(){
+    if(win&&!win.closed){win.focus();return}
+    let op='popup,width=1280,height=720';
+    // Con permiso de Chrome para administrar ventanas, se abre directo en la segunda pantalla.
+    try{
+      if(window.getScreenDetails&&screen.isExtended){
+        const d=await getScreenDetails(), ext=d.screens.find(s=>s!==d.currentScreen);
+        if(ext) op=`popup,left=${ext.availLeft},top=${ext.availTop},width=${ext.availWidth},height=${ext.availHeight},fullscreen`;
+      }
+    }catch(err){}
+    win=window.open(location.href.split(/[?#]/)[0]+'?proyector#'+(cur+1),'gendocs_proyector',op);
+    if(!win) C.aviso.textContent='Chrome bloqueó la ventana: permite las ventanas emergentes y vuelve a pulsar «Abrir en la TV».';
+    estadoCon();
+  }
+  function armarCon(){
+    const d=document.createElement('div'); d.className='con'; d.innerHTML=`
+      <header class="c-top">
+        <div class="c-num"><b data-c="n"></b><span data-c="de"></span></div>
+        <div class="c-rel"><b data-c="t">00:00</b><span>de ${mmss(MAX)}</span></div>
+        <div><span class="c-rit" data-c="rit"></span></div>
+        <div><button type="button" data-c="run">Iniciar</button><button type="button" data-c="cero">A cero</button></div>
+        <div class="der"><span class="c-est" data-c="est"></span><button type="button" class="pri" data-c="abrir">Abrir en la TV</button>
+        <button type="button" data-c="neg">Pantalla negra ( . )</button><button type="button" data-c="salir">Salir</button></div>
+      </header>
+      <div class="c-izq"><div class="c-et" data-c="aviso"></div><div class="c-act" data-c="act"></div>
+        <div class="c-bot"><button type="button" data-c="ant">‹ Anterior</button><button type="button" class="pri" data-c="prox">Siguiente ›</button><button type="button" data-c="volver" hidden></button></div>
+        <div class="c-bus"><input type="text" readonly tabindex="-1" data-c="q" placeholder="Escribe una pregunta, un tema o un número, y Enter" aria-label="Buscar una diapositiva"><ul data-c="ul"></ul></div></div>
+      <div class="c-der"><div class="c-et" data-c="sigt"></div><div class="c-sig" data-c="sig"></div>
+        <div class="c-bot"><span class="c-et">Notas</span><span class="der"><button type="button" data-c="menos" aria-label="Notas más pequeñas">A−</button> <button type="button" data-c="mas" aria-label="Notas más grandes">A+</button></span></div>
+        <div class="c-not" data-c="not"></div></div>`;
+    d.querySelectorAll('[data-c]').forEach(e=>C[e.dataset.c]=e);
+    document.body.appendChild(d);
+    const clic=(k,f)=>C[k].addEventListener('click',()=>{f();C[k].blur()});
+    clic('run',()=>reloj(!corre)); clic('cero',()=>{acum=0;t0=Date.now();guardar();tic()});
+    clic('abrir',abrirProyector); clic('neg',()=>ponerNegro(!negro)); clic('salir',()=>presentador(false));
+    clic('ant',()=>show(cur-1)); clic('prox',()=>show(cur+1)); clic('volver',()=>{const k=antes;antes=null;show(k)});
+    let nt=1; const tam=x=>{nt=Math.min(1.8,Math.max(.7,nt+x));C.not.style.setProperty('--nt',nt)};
+    clic('menos',()=>tam(-.1)); clic('mas',()=>tam(.1));
+    // Con la TV en otra pantalla, tras cada clic el foco vuelve a su ventana: el puntero del celular
+    // sigue vivo y lo que se escribe llega igual a esta consola.
+    d.addEventListener('click',()=>setTimeout(()=>{if(otraPantalla&&win&&!win.closed) win.focus()},0));
+    setInterval(()=>{tic();if(corre) guardar()},500);
+    new ResizeObserver(medidas).observe(C.act); new ResizeObserver(medidas).observe(C.sig);
+    const s=document.createElement('script'); s.src='notas.js'; s.onload=s.onerror=()=>{if(consola()){pintarCon();buscar()}}; document.body.appendChild(s);
+  }
+  function presentador(on){
+    if(on&&!C.n) armarCon();
+    document.body.classList.remove('present'); document.body.classList.toggle('consola',on);
+    document.title= on?'GENDocs V3 · Presentador':TITULO;
+    if(on){ medidas(); show(cur); buscar(); guardar() }
+    else { reloj(false); try{sessionStorage.removeItem('gd-consola')}catch(err){}
+      if(win&&!win.closed) win.close(); win=null; negro=false; zk=null;
+      slides.forEach(s=>s.classList.remove('sig')); slides[cur].scrollIntoView({block:'center'}); visibles() }
+  }
+  // Escribir busca, tenga el foco la consola o la TV. Con una búsqueda abierta, arriba y abajo recorren la
+  // lista; los lados y RePág/AvPág siguen pasando diapositivas. Devuelve true si usó la tecla.
+  function escribir(v){
+    C.q.value=v; C.q.classList.toggle('on',!!v); buscar();
+    clearTimeout(tBus); if(v) tBus=setTimeout(()=>escribir(''),30000);
+  }
+  function tecla(k){
+    const q=C.q.value;
+    if(q){
+      if(k==='Enter'){elegir(sel);return true}
+      if(k==='Escape'){escribir('');return true}
+      if(k==='Backspace'){escribir(q.slice(0,-1));return true}
+      if(k==='ArrowDown'||k==='ArrowUp'){marcar(sel+(k==='ArrowDown'?1:-1));return true}
+      if(k.length===1){escribir(q+k);return true}
+    } else if(/^[\p{L}\p{N}]$/u.test(k)){escribir(k);return true}
+    const ad=['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k), at=['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k);
+    if((ad||at)&&negro) ponerNegro(false);
+    else if((ad||at)&&zk!=null) ponerZoom(null);
+    else if(ad) show(cur+1); else if(at) show(cur-1);
+    else if(k==='Home') show(0);
+    else if(k==='.') ponerNegro(!negro);
+    else if(k==='Escape'){ if(zk!=null) ponerZoom(null); else if(negro) ponerNegro(false) }
+    else return k==='/'||k==='F5';
+    return true;
+  }
+  // Señalar y ampliar desde la diapositiva actual de la consola.
+  let cuadro=0;
+  addEventListener('pointermove',e=>{
+    if(!consola()||cuadro) return;
+    cuadro=requestAnimationFrame(()=>{cuadro=0;
+      const r=slides[cur].getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      const dentro=x>=0&&x<=1&&y>=0&&y<=1;
+      if(dentro) enviar({t:'ptr',x,y,z:!!(e.target.closest&&e.target.closest('.shot img, .shot video, .hshot img'))});
+      else if(senala) enviar({t:'ptr',x:null});
+      senala=dentro;
+    });
+  });
+  let senala=false;
+  if(esProyector){
+    document.title='GENDocs V3 · TV';
+    document.body.classList.add('proyector');
+    document.body.insertAdjacentHTML('beforeend',`<div class="c-neg"></div><div class="c-arr"><div>Arrastra esta ventana a la TV<br>y haz clic aquí para ponerla en pantalla completa</div><small>Las diapositivas se controlan desde la otra ventana.</small><button type="button">Usar sin pantalla completa</button></div>`);
+    const arr=document.querySelector('.c-arr'); let sin=false, tFoco=-1e4, soloFoco=false;
+    // Si la ventana no tenía el foco, el primer toque solo lo recupera: no pasa de diapositiva.
+    addEventListener('focus',()=>tFoco=performance.now());
+    addEventListener('pointerdown',()=>{soloFoco=!document.hasFocus()||performance.now()-tFoco<120},true);
+    addEventListener('click',e=>{if(soloFoco&&!arr.contains(e.target)){e.stopPropagation();e.preventDefault()} soloFoco=false},true);
+    const lleno=()=>document.body.classList.toggle('lleno',sin||!!document.fullscreenElement||matchMedia('(display-mode: fullscreen)').matches);
+    arr.addEventListener('click',e=>{e.stopPropagation();
+      if(e.target.tagName==='BUTTON'){sin=true;lleno();return}
+      document.documentElement.requestFullscreen().then(()=>navigator.keyboard&&navigator.keyboard.lock&&navigator.keyboard.lock(['Escape']).catch(()=>{})).catch(()=>{arr.firstElementChild.innerHTML='Chrome no aceptó la pantalla completa.<br>Vuelve a hacer clic, o pulsa Control + Cmd + F (F11 en Windows)'});
+    });
+    document.addEventListener('fullscreenchange',lleno); addEventListener('resize',lleno); lleno();
+    const hola=ini=>enviar({t:'hola',ini,p:[screen.availLeft,screen.availTop]}); setInterval(hola,1000,0); hola(1);
+  }
   // Clic derecho (toque con dos dedos en un panel táctil): diapositiva anterior.
   addEventListener('contextmenu',e=>{
     if(!presenta()) return;
     e.preventDefault();
-    if(zoom.classList.contains('on')) cerrarZoom(); else show(cur-1);
+    if(zoom.classList.contains('on')){if(esProyector) ponerZoom(null); else cerrarZoom()} else show(cur-1);
   });
   document.getElementById('btn-present').addEventListener('click',()=>present(true));
   document.getElementById('btn-exit').addEventListener('click',e=>{e.stopPropagation();present(false)});
-  addEventListener('resize',fit); fit();
+  document.getElementById('btn-consola').addEventListener('click',e=>{e.currentTarget.blur();presentador(true);abrirProyector()});
+  addEventListener('resize',()=>{fit();medidas()}); fit();
   const h=parseInt(location.hash.slice(1),10); if(h>0) cur=h-1;
-  show(cur); visibles();
+  if(esProyector) document.body.classList.add('present');
+  show(cur,true); visibles();
+  // Si la consola se recarga por accidente, vuelve donde estaba y el proyector se reconecta solo.
+  try{const g=!esProyector&&JSON.parse(sessionStorage.getItem('gd-consola')||'null');
+    if(g){acum=g.acum;if(g.corre){t0=Date.now();corre=true} presentador(true)}}catch(err){}
 })();
 </script>
 
